@@ -2,6 +2,8 @@ _**NOTE**_: For the latest online instructions, troubleshooting tips and support
 
 _**NOTE**_: Usage of Chrome or Firefox web browsers is recommended.
 
+![](images/getting-started-image.png)
+
 # Connection options
 * [Tethered to a PC](#tethered-to-a-pc)
 * [Standalone with Keyboard and Mouse](#standalone-with-keyboard-and-mouse)
