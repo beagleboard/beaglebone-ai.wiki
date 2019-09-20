@@ -6,7 +6,7 @@ No, the board will be around $100, despite having similar features. Much of the 
 
 # Accessories
 ## Power cable
-A 5V 2.5A (25W) adapter should be sufficient. It needs to be type-C. Most laptops with type-C should put out enough power to provide both power and a super-speed data connection over this cable.
+A 5V 3A (15W) adapter should be sufficient. It needs to be type-C. Most laptops with type-C should put out enough power to provide both power and a super-speed data connection over this cable.
 * [Wall brick without USB type-C cable](https://www.amazon.com/d/Laptop-Chargers-Adapters/Apple-USB-C-Adapter-MJ262LL-Included/B00VU2Z3J0)
 * [USB type-C cable](https://www.amazon.com/Apple-Thunderbolt-USB-C-Cable-0-8m/dp/B078H9VQ5V)
 * [USB type-C multiport adapter](https://www.amazon.com/USB-HDMI-Digital-Multiport-Adapter/dp/B07P2WW7B3)
