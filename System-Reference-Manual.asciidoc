@@ -368,7 +368,7 @@ The Embedded Vision Engine (EVE) module is a
 programmable imaging and vision processing engine. Software support for
 the EVE module is available through OpenCL Custom Device model with
 fixed set of functions. More information is available
-http://www.ti.com/lit/wp/spry251/spry251.pd
+http://www.ti.com/lit/wp/spry251/spry251.pdf
 
 *PRU-ICSS Subsystems*
 
