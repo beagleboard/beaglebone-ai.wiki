@@ -2,6 +2,9 @@ _**NOTE**_: For the latest online instructions, troubleshooting tips and support
 
 _**NOTE**_: Usage of Chrome or Firefox web browsers is recommended.
 
+_**NOTE**_: By default, the boards may run warm and shutdown. Please keep adequate
+ventilation on your board and [https://beagleboard.org/upgrade](update your software).
+
 ![](images/getting-started-image.png)
 
 # Connection options
