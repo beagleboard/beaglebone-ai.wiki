@@ -4,6 +4,8 @@ No, the dual-role controller offers USB 3.0 SuperSpeed connections at 5,000Mbps,
 # Will the board cost over $200 like BeagleBoard-X15?
 No, the board will be around $100, despite having similar features. Much of the savings comes from fewer USB 3.0 ports, removal of SATA and PCIe and lower-speed board interconnect. The RAM is also reduced from 2GB to 1GB and from 2 Gigabit Ethernet ports to just 1. We feel this is a good tradeoff for many people looking to experiment. The additional flash and addition of WiFi can largely be covered by the newer design and larger expected sales.
 
+Note that tariffs may be applied to the price of your board by distributors, making the price somewhat over $100.
+
 # Why did my board shut down unexpectedly?
 By default, the boards may run warm and shutdown. Please keep adequate ventilation on your board and [update your software](https://beagleboard.org/upgrade).
 
