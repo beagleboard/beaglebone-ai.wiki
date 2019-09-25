@@ -2491,6 +2491,8 @@ image:images/BB_AI_Back.jpg[beaglebone ai back of board]
 
 TODO: Reference https://beagleboard.org/support and https://beagleboard.org/resources
 
+Related TI documentation: http://www.ti.com/tool/BEAGLE-3P-BBONE-AI
+
 [[terms-and-conditions]]
 == 12 Terms and Conditions
 
