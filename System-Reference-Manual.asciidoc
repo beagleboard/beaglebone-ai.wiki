@@ -163,7 +163,7 @@ devices such as a USB camera. After booting, the board is accessed
 either as a USB storage device or via the browser on the PC. You will
 need Chrome or Firefox on the PC.
 
-1. Locate the USBC connector on BeagleBone® AI
+1. Locate the USB Type-C connector on BeagleBone® AI
 image:images/BB_AI_USBC_and_3pin_500px.png[BeagleBone AI Overview]
 2. Connect a USB type-C cable to BeagleBone® AI USB type-C port.
 image:images/BB_AI_connectingUSBC_500px.jpg[BeagleBone AI Overview]
