@@ -581,7 +581,7 @@ placement]
 
 [[board-id]]
 ==== 6.3.3 Board ID
-A board identifier is placed on the eMMC in the second linear boot partition (/dev/mmcblk1boot1). Reserved bytes are filled with “FF”. 
+A board identifier is placed on the eMMC in the second linear boot partition (/dev/mmcblk1boot1). Reserved bytes up to 32k (0x8000) are filled with “FF”. 
 
 [width="99%",cols="25%,25%,50%",options="header",]
 |===
