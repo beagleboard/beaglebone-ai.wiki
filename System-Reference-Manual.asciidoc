@@ -4,8 +4,6 @@
 
 image:images/BB_AI_BeautyAngle_800px.jpg[BeagleBone AI Beauty Angle]
 
-TODO: Update image
-
 [[this-document]]
 *THIS DOCUMENT*
 
@@ -597,11 +595,13 @@ a|Serial number of the board.  This is a 14 character string which is:
 WWYYEMAInnnnnn
 
 where:
+
 * WW = 2 digit week of the year of production
 * YY = 2 digit year of production
 * EM = Embest
 * AI = BeagleBone AI
 * nnnnnn = incrementing board number
+
 |===
 
 [[wireless-communication-802.11-ac-bluetooth-azurewave-aw-cm256sm]]
