@@ -581,7 +581,7 @@ placement]
 
 [[board-id]]
 ==== 6.3.3 Board ID
-A board identifier is placed on the eMMC in linear boot partition (/dev/mmcblk1boot0). Reserved bytes are filled with “FF”. 
+A board identifier is placed on the eMMC in the second linear boot partition (/dev/mmcblk1boot1). Reserved bytes are filled with “FF”. 
 
 [width="99%",cols="25%,25%,50%",options="header",]
 |===
@@ -603,6 +603,18 @@ where:
 * nnnnnn = incrementing board number
 
 |===
+
+Example:
+----
+debian@beaglebone:/var/lib/cloud9$ sudo hexdump -C /dev/mmcblk1boot1
+00000000  aa 55 33 ee 42 42 4f 4e  45 2d 41 49 30 30 41 31  |.U3.BBONE-AI00A1|
+00000010  31 39 33 33 45 4d 41 49  30 30 30 38 30 33 ff ff  |1933EMAI000803..|
+00000020  ff ff ff ff ff ff ff ff  ff ff ff ff ff ff ff ff  |................|
+*
+00008000  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  |................|
+*
+00400000
+----
 
 [[wireless-communication-802.11-ac-bluetooth-azurewave-aw-cm256sm]]
 === 6.9 Wireless Communication: 802.11 ac & Bluetooth: AzureWave AW-CM256SM
