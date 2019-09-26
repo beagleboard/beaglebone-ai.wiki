@@ -1,5 +1,6 @@
 = BeagleBone AI System Reference Manual
 :toc: preamble
+:toclevels: 4
 
 image:images/BB_AI_BeautyAngle_800px.jpg[BeagleBone AI Beauty Angle]
 
@@ -591,14 +592,14 @@ A board identifier is placed on the eMMC in linear boot partition (/dev/mmcblk1b
 |Board Name    |8            |Name for board in ASCII “BBONE-AI” = BeagleBone AI
 |Version       |4            |Hardware version code for board in ASCII “00A1” = rev. A1
 |Serial Number |14
-
+a|
 Serial number of the board.  This is a 14 character string which is:
 WWYYEMAInnnnnn
 where: WW = 2 digit week of the year of production
-YY = 2 digit year of production
-EM = Embest
-AI = BeagleBone AI
-nnnnnn = incrementing board number
+* YY = 2 digit year of production
+* EM = Embest
+* AI = BeagleBone AI
+* nnnnnn = incrementing board number
 
 |===
 
