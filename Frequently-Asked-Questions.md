@@ -9,6 +9,11 @@ Note that tariffs may be applied to the price of your board by distributors, mak
 # Why did my board shut down unexpectedly?
 By default, the boards may run warm and shutdown. Please keep adequate ventilation on your board and [update your software](https://beagleboard.org/upgrade).
 
+# Where are the AI training materials?
+We've got a path to deliver the best AI training platform available, but, the actual materials are deeply lacking today. The https://github.com/beagleboard/cloud9-examples repository has a starting point for using the TIDL library, but that library is based on C/C++ and requires separate information on training and converting the model from Tensorflow/Caffe/etc. The TI Tensorflow Lite support is coming around the first quarter of 2020.
+
+So, this is a work in progress. We'll be integrating a ton of examples (and associated software tools) to work with stuff like Tensorflow and Coral Accelerator in the short term. The expectation is to both crowd source this around the cloud9-examples repository and grow this over time. The hope is the Cloud9 development environment and mjpg-streamer presentation layer is enough inspiration and platform to get this moving quickly.
+
 # Accessories
 ## Power cable
 A 5V 3A (15W) adapter should be sufficient. It needs to be type-C. Most laptops with type-C should put out enough power to provide both power and a super-speed data connection over this cable.
