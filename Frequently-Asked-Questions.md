@@ -6,6 +6,8 @@ No, the board will be around $100, despite having similar features. Much of the 
 
 Note that tariffs may be applied to the price of your board by distributors, making the price somewhat over $100.
 
+The lowest cost today is around £80 (US$99) at https://uk.farnell.com/beagleboard/bbone-ai/beaglebone-sbc-arm-cortex-a15/dp/3132825.
+
 # Why did my board shut down unexpectedly?
 By default, the boards may run warm and shutdown. Please keep adequate ventilation on your board and [update your software](https://beagleboard.org/upgrade).
 
