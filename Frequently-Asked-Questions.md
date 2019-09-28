@@ -8,6 +8,8 @@ Note that tariffs may be applied to the price of your board by distributors, mak
 
 The lowest cost today is around £80 (US$99) at https://uk.farnell.com/beagleboard/bbone-ai/beaglebone-sbc-arm-cortex-a15/dp/3132825.
 
+Octopart seems to be reasonably accurate as to where is stock for now: https://octopart.com/bbone-ai-beagleboard-104819291
+
 # Why did my board shut down unexpectedly?
 By default, the boards may run warm and shutdown. Please keep adequate ventilation on your board and [update your software](https://beagleboard.org/upgrade).
 
