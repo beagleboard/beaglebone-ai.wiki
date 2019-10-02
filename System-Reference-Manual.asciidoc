@@ -224,7 +224,11 @@ connection.
 
 image:images/BB_AI_USBC_and_3pin_500px.png[BeagleBone AI Overview]
 
-Press the small white connector into the 3 PIN debug header.
+Press the small white connector into the 3 PIN debug header. The pinout is:
+
+Pin 1 (the pin closest to the screw-hole in the board. It is also marked with a shape on the silkscreen): GND
+Pin 2: UART1_RX (i.e. this is a BB-AI input pin)
+Pin 3: UART1_TX (i.e. BB-AI transmits out on this pin)
 
 image:images/BB_AI_3pincableattach_500px.jpg[BeagleBone AI Overview]
 
