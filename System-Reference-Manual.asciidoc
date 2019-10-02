@@ -114,7 +114,6 @@ In the box you will find:
 * Quick Start Guide
 
 TODO: Add links to the design materials for both
-The pre-attached heat sink has M3 holes spaced 20x20 mm. The height of the heat sink clears the USB type A socket, and all other components on the board except the 46-way header sockets and the Ethernet socket.
 image:images/BB_AI_antenna_heat_sink_place_500px.jpg[BeagleBone AI
 Overview]
 
@@ -128,6 +127,8 @@ please go to these web sites:
 
 * https://bit.ly/2kmXAzF[Antenna]
 * https://bit.ly/2klxxJa[Heat Sink]
+
+The pre-attached heat sink has M3 holes spaced 20x20 mm. The height of the heat sink clears the USB type A socket, and all other components on the board except the 46-way header sockets and the Ethernet socket.
 
 TODO: create short-links for any long URLs so that text works.
 TODO: add links to the official products as well.
