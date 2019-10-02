@@ -106,7 +106,7 @@ Proposed changes.
 === 3.1 What's In the Box
 
 BeagleBone® AI comes in the box with the heat sink and antenna already
-attached. Developers can get up and running in 5 minutes with no microSD
+attached. Developers can get up and running in five minutes with no microSD
 card needed. BeagleBone® AI comes preloaded with a Linux distribution. +
 In the box you will find:
 
@@ -114,7 +114,7 @@ In the box you will find:
 * Quick Start Guide
 
 TODO: Add links to the design materials for both
-
+The pre-attached heat sink has M3 holes spaced 20x20 mm. The height of the heat sink clears the USB type A socket, and all other components on the board except the 46-way header sockets and the Ethernet socket.
 image:images/BB_AI_antenna_heat_sink_place_500px.jpg[BeagleBone AI
 Overview]
 
