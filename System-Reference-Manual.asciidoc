@@ -2415,6 +2415,8 @@ TODO
 
 [[cape-board-support]]
 == 8 Cape Board Support
+There is a https://docs.google.com/spreadsheets/d/1fE-AsDZvJ-bBwzNBj1_sPDrutvEvsmARqFwvbw_HkrE/edit?usp=sharing[Cape Headers Google Spreadsheet] which has a lot of detail regarding various boards and cape add-on boards.
+
 TODO
 [[beaglebone-black-cape-compatibility]]
 === 8.1 BeagleBone® Black Cape Compatibility
