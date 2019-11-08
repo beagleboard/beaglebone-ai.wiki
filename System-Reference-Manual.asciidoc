@@ -134,9 +134,9 @@ TODO: create short-links for any long URLs so that text works.
 TODO: add links to the official products as well.
 
 You may find it helpful to connect a fan to BeagleBone® AI. This one has
-been used by Alpha testers. 
+been used by Alpha testers, but the connector (2 pin) will *not* fit the 3 pin jack on the AI!
 
-* https://www.digikey.com/product-detail/en/digi-key-electronics/X15FANKIT/X15FANKIT-ND/5822502[Fan]
+* https://www.digikey.com/product-detail/en/digi-key-electronics/X15FANKIT/X15FANKIT-ND/5822502[Fan, wrong plug for the AI!]
 
 [[main-connection-scenarios]]
 === 3.2 Main Connection Scenarios
