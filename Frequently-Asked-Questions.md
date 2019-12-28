@@ -54,6 +54,7 @@ The 3-pin serial JST-ZH header (1.5mm pitch) has ground closest to the mounting 
 
 # Kernel status
 ## Upstream
+* https://lkml.org/lkml/2019/11/20/1145
 ## -ti LTS kernels
 ### [4.9.147-ti-r120](https://github.com/beagleboard/linux/commit/1a5e38ab998448a2f8c9fa2d25f6d4ce02f5d5aa)
 * Works pretty well, with some gaps to be documented here
