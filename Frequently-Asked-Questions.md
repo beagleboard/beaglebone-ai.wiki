@@ -1,3 +1,22 @@
+<!-- vim-markdown-toc GFM -->
+
+* [Is USB type-C only for power?](#is-usb-type-c-only-for-power)
+* [Will the board cost over $200 like BeagleBoard-X15?](#will-the-board-cost-over-200-like-beagleboard-x15)
+* [Why did my board shut down unexpectedly?](#why-did-my-board-shut-down-unexpectedly)
+* [Where are the AI training materials?](#where-are-the-ai-training-materials)
+* [Accessories](#accessories)
+	* [Power cable](#power-cable)
+	* [Serial cable](#serial-cable)
+	* [Fans](#fans)
+* [Kernel status](#kernel-status)
+	* [Upstream](#upstream)
+	* [-ti LTS kernels](#-ti-lts-kernels)
+		* [4.9.147-ti-r120](#49147-ti-r120)
+* [Extra included software](#extra-included-software)
+		* [Pinmux status script: show-pins.pl](#pinmux-status-script-show-pinspl)
+
+<!-- vim-markdown-toc -->
+
 # Is USB type-C only for power?
 No, the dual-role controller offers USB 3.0 SuperSpeed connections at 5,000Mbps, over 10 times faster than USB 2.0 high-speed connections at 480Mbps.
 
