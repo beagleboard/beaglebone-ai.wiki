@@ -227,6 +227,8 @@ A 3 PIN serial debug cable can be helpful to debug when you need to view
 the boot messages through a terminal program such as putty on your host
 PC. This cable is not needed for most BeagleBone® AI boot up scenarios.
 
+Cables: https://github.com/beagleboard/beaglebone-ai/wiki/Frequently-Asked-Questions#serial-cable
+
 Locate the 3 PIN debug header on BeagleBone® AI, near the USB C
 connection.
 
