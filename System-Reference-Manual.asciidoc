@@ -138,7 +138,7 @@ The pre-attached heat sink has M3 holes spaced 20x20 mm. The height of the heat 
 
 TODO: create short-links for any long URLs so that text works.
 
-TODO: add links to the official products as well.
+Official BeagleBone Fan Cape: https://www.newark.com/element14/6100310/beaglebone-ai-fan-cape/dp/50AH3704
 
 You may find it helpful to connect a fan to BeagleBone® AI. This one has
 been used by Alpha testers, but the connector (2 pin) will *not* fit the 3 pin jack on the AI!
