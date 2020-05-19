@@ -53,8 +53,8 @@ A 5V 3A (15W) adapter should be sufficient. It needs to be type-C. Most laptops 
 * [USB type-C multiport adapter](https://www.amazon.com/USB-HDMI-Digital-Multiport-Adapter/dp/B07P2WW7B3)
 ## Serial cable
 The 3-pin serial JST-ZH header (1.5mm pitch) has ground closest to the mounting hole with RX next and TX furthest away. There are several cable options available. Further, Embest has developed a JTT-ZH to 100-mil male header for connection to a standard [FTDI cable](https://www.amazon.com/FTDI-Cable-5V-VCC-3-3V-I/dp/B00DJBPIGI).
-* [Digikey BeagleBone AI serial adapter https://www.digikey.com/product-detail/en/digi-key-electronics/BBCAI/BBCAI-ND/10187731]
-* [Element14 BeagleBone AI serial adapter https://www.newark.com/element14/1103004000156/beaglebone-ai-serials-cable/dp/50AH3702?st=beaglebone%20ai]
+* [Digikey BeagleBone AI serial adapter](https://www.digikey.com/product-detail/en/digi-key-electronics/BBCAI/BBCAI-ND/10187731)
+* [Element14 BeagleBone AI serial adapter](https://www.newark.com/element14/1103004000156/beaglebone-ai-serials-cable/dp/50AH3702?st=beaglebone%20ai)
 * [Pololu 30xm fly-lead](https://www.pololu.com/product/2411)
 * [Amazon female-to-female](https://www.amazon.com/1-5MM-Female-Double-Connector-Cable/dp/B075CBGM9P)
 ## Fans
