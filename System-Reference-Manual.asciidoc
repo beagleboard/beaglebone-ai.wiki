@@ -124,6 +124,7 @@ You will need to purchase:
 
 * USB C cable or USB C to USB A cable 
 * MicroSD Card (optional)
+* [Serial cable](https://github.com/beagleboard/beaglebone-ai/wiki/Frequently-Asked-Questions#serial-cable) (optional)
 
 More information or to purchase a replacement heat sink or antenna,
 please go to these web sites: 
