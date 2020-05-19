@@ -13,7 +13,7 @@
 	* [-ti LTS kernels](#-ti-lts-kernels)
 		* [4.9.147-ti-r120](#49147-ti-r120)
 * [Extra included software](#extra-included-software)
-		* [Pinmux status script: show-pins.pl](#pinmux-status-script-show-pinspl)
+	* [Pinmux status script: show-pins.pl](#pinmux-status-script-show-pinspl)
 
 <!-- vim-markdown-toc -->
 
