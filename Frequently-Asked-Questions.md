@@ -60,6 +60,7 @@ The 3-pin serial JST-ZH header (1.5mm pitch) has ground closest to the mounting 
 ## Fans
 * [BeagleBone Fan Cape](https://www.newark.com/element14/6100310/beaglebone-ai-fan-cape/dp/50AH3704)
 * [Coolerguys USB Fan](https://www.coolerguys.com/collections/usb-fans/products/25mm-25x25x10-usb-fan) - consumes USB port
+* [Digikey X15 Fan Kit](https://www.digikey.com/product-detail/en/digi-key-electronics/X15FANKIT/X15FANKIT-ND/5822502) Note: no fan connector on AI, so you'll need to power separately
 
 # Kernel status
 ## Upstream
