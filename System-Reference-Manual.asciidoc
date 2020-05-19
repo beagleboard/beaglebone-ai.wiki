@@ -136,16 +136,11 @@ please go to these web sites:
 
 The pre-attached heat sink has M3 holes spaced 20x20 mm. The height of the heat sink clears the USB type A socket, and all other components on the board except the 46-way header sockets and the Ethernet socket.
 
+If you run all of the accelerators or have an older software image, you'll likely need fan. To find a fan, visit the link to https://github.com/beagleboard/beaglebone-ai/wiki/Frequently-Asked-Questions#fans[fans in the FAQ].
+
 TODO: create short-links for any long URLs so that text works.
 
 Official BeagleBone Fan Cape: https://www.newark.com/element14/6100310/beaglebone-ai-fan-cape/dp/50AH3704
-
-You may find it helpful to connect a fan to BeagleBone® AI. This one has
-been used by Alpha testers, but the connector (2 pin) will *not* fit the 3 pin jack on the AI!
-
-* https://www.digikey.com/product-detail/en/digi-key-electronics/X15FANKIT/X15FANKIT-ND/5822502[Fan, wrong plug for the AI!]
-
-Link to https://github.com/beagleboard/beaglebone-ai/wiki/Frequently-Asked-Questions#fans[fans in the FAQ].
 
 [[main-connection-scenarios]]
 === 3.2 Main Connection Scenarios
