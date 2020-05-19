@@ -58,6 +58,7 @@ The 3-pin serial JST-ZH header (1.5mm pitch) has ground closest to the mounting 
 * [Pololu 30xm fly-lead](https://www.pololu.com/product/2411)
 * [Amazon female-to-female](https://www.amazon.com/1-5MM-Female-Double-Connector-Cable/dp/B075CBGM9P)
 ## Fans
+* [BeagleBone Fan Cape](https://www.newark.com/element14/6100310/beaglebone-ai-fan-cape/dp/50AH3704)
 * [Coolerguys USB Fan](https://www.coolerguys.com/collections/usb-fans/products/25mm-25x25x10-usb-fan) - consumes USB port
 
 # Kernel status
