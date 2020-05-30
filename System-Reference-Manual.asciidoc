@@ -2534,8 +2534,7 @@ TODO
 * Board Net Weight 48g
 * Packaging Dimensions: 13.8cm x 10cm x 4cm
 * Gross Weight (including packaging):  110g
-
-TODO: 3D model
+* 3D STEP model: https://github.com/beagleboard/beaglebone-ai/tree/master/Mechanical
 
 [[pictures]]
 == 10 Pictures
