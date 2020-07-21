@@ -502,6 +502,22 @@ functions that are not accessible which are: (TBD)
 
 TODO: This text needs to go somewhere.
 
+[[onboard-i2c-devices]]
+=== 5.7 On-board I2C Devices
+
+[width="50%",cols="25%,25%,50%",options="header",]
+|===
+|Address |Identifier |Description
+|0x12    |U3         |TPS6590379 PMIC DVS
+|0x41    |U78        |STMPE811Q ADC and GPIO expander
+|0x47    |U13        |HD3SS3220 USB Type-C DRP port controller
+|0x50    |U9         |24LC32 board ID EEPROM
+|0x58    |U3         |TPS6590379 PMIC power registers
+|0x5a    |U3         |TPS6590379 PMIC interfaces and auxilaries
+|0x5c    |U3         |TPS6590379 PMIC trimming and test
+|0x5e    |U3         |TPS6590379 PMIC OTP
+|===
+
 [[detailed-hardware-design]]
 == 6 Detailed Hardware Design
 
