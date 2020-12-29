@@ -36,4 +36,5 @@
 # Use cases
 ## 2x Camera, 1 LIDAR, 1 MMWAVE
 * 2x Camera over CSI
-* LIDAR
+* LIDAR add connector for a popular one on the Robotics Cape
+* How to connect MMWAVE?
