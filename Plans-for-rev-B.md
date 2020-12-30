@@ -19,12 +19,26 @@
 * TI-SDK based
 
 # Accessories
+
+## MMWAVE Grove sensor:
+* Needed.
+* Using AOP.
+
+## LIDAR sensor:
+* RPLIDAR?
+
 ## Robo Kit:
 
 ### Is
 * Sold into distribution
 * Attractive to DIY Robocars groups
-* Likely based on https://www.seeedstudio.com/Robot-car-Kit-RC-Smart-Car-Chassis-p-4226.html
+* Chassis
+** Likely based on https://www.seeedstudio.com/Robot-car-Kit-RC-Smart-Car-Chassis-p-4226.html
+** 2 mount points for 2 CSI cameras, one forward, one back, same time as LIDAR, not same time as stereo camera
+** Mount point for forward facing stereo camera, USB3 connected, not same time as 2 CSI camera, about 8-12" above ground?
+** Central top mount point for LIDAR, 360° motorized scan, roughly 10-14" from ground???, same time as cameras, need to be slightly above cameras
+** MMWAVE RADAR mount position forward-facing, 40-50° horizontal, 8-10° elevation, slightly upward adjustable mount to reduce ground reflections, clear line-of-sight
+** Determine how high we can put the cameras/LIDAR and still be stable?
 * Able to add Grove/Click sensors
 * Target under $299
 
@@ -36,5 +50,5 @@
 # Use cases
 ## 2x Camera, 1 LIDAR, 1 MMWAVE
 * 2x Camera over CSI
-* LIDAR add connector for a popular one on the Robotics Cape
+* LIDAR over 3.3V UART add connector for a popular one on the Robotics Cape
 * How to connect MMWAVE?
