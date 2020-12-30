@@ -32,6 +32,7 @@
 ### Is
 * Sold into distribution
 * Attractive to DIY Robocars groups
+* Supports 3S1P battery
 * Chassis
    * Likely based on https://www.seeedstudio.com/Robot-car-Kit-RC-Smart-Car-Chassis-p-4226.html
    * 2 mount points for 2 CSI cameras, one forward, one back, same time as LIDAR, not same time as stereo camera
