@@ -33,6 +33,7 @@
 ### Is
 * Sold into distribution
 * Attractive to DIY Robocars groups
+* Updated Robotics Cape https://github.com/beagleboard/capes/wiki/Robotics-Cape-rev-B-priorities
 * Supports 3S1P battery
 * Chassis
    * Likely based on https://www.seeedstudio.com/Robot-car-Kit-RC-Smart-Car-Chassis-p-4226.html
