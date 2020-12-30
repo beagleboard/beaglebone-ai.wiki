@@ -44,7 +44,7 @@
 * Able to add Grove/Click sensors
 * Includes
    * At least a wide-view camera
-   * BeagleConnect Freedom with remote control add-on
+   * BeagleConnect remote control add-on
 * Target under $299
 
 ### Is Not
