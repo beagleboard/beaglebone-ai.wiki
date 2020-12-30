@@ -41,6 +41,8 @@
    * MMWAVE RADAR mount position forward-facing, 40-50° horizontal, 8-10° elevation, slightly upward adjustable mount to reduce ground reflections, clear line-of-sight
    * Determine how high we can put the cameras/LIDAR and still be stable?
 * Able to add Grove/Click sensors
+* Includes
+   * At least a wide-view camera
 * Target under $299
 
 ### Is Not
