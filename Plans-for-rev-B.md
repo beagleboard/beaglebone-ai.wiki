@@ -13,6 +13,7 @@
 * 2x Pi-compatible CSI ribbon header
 * Power connector (not barrel)
 * Add HS USB expansion??
+* Includes SubG radio
 
 ### Is Not
 * Guaranteed to have PCIe expansion
@@ -43,6 +44,7 @@
 * Able to add Grove/Click sensors
 * Includes
    * At least a wide-view camera
+   * BeagleConnect Freedom with remote control add-on
 * Target under $299
 
 ### Is Not
