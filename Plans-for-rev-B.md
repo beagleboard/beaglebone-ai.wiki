@@ -36,6 +36,7 @@
 * Updated Robotics Cape https://github.com/beagleboard/capes/wiki/Robotics-Cape-rev-B-priorities
 * Supports 3S1P battery
 * Chassis
+   * Core (CPU+base sensors) unified in a module that can be connected to 8020.net build system others
    * Likely based on https://www.seeedstudio.com/Robot-car-Kit-RC-Smart-Car-Chassis-p-4226.html
    * 2 mount points for 2 CSI cameras, one forward, one back, same time as LIDAR, not same time as stereo camera
    * Mount point for forward facing stereo camera, USB3 connected, not same time as 2 CSI camera, about 8-12" above ground?
@@ -53,8 +54,9 @@
 * LIDAR, though it could be added separately
 * MMWAVE, though it could be added separately
 
-# Use cases
+# Use cases (demo)
 ## 2x Camera, 1 LIDAR, 1 MMWAVE
 * 2x Camera over CSI
 * LIDAR over 3.3V UART add connector for a popular one on the Robotics Cape
 * How to connect MMWAVE?
+## Build 4-wheel warehouse rover using 8020.net (https://github.com/mxet/scuttle)
