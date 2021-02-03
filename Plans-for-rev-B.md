@@ -13,9 +13,9 @@
 * 2x Pi-compatible CSI ribbon header
 * Power connector (not barrel)
 * Add HS USB expansion??
-* Includes SubG radio
 
 ### Is Not
+* Includes SubG radio (move to Cape)
 * Guaranteed to have PCIe expansion
 * TI-SDK based
 
