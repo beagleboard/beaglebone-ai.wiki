@@ -138,9 +138,11 @@ The pre-attached heat sink has M3 holes spaced 20x20 mm. The height of the heat 
 
 If you run all of the accelerators or have an older software image, you'll likely need fan. To find a fan, visit the link to https://github.com/beagleboard/beaglebone-ai/wiki/Frequently-Asked-Questions#fans[fans in the FAQ].
 
-TODO: create short-links for any long URLs so that text works.
+WARNING: BeagleBone AI can run *HOT*! Even without running the accelerators, getting up to 70C is not uncommon.
 
 Official BeagleBone Fan Cape: https://www.newark.com/element14/6100310/beaglebone-ai-fan-cape/dp/50AH3704
+
+TODO: create short-links for any long URLs so that text works.
 
 [[main-connection-scenarios]]
 === 3.2 Main Connection Scenarios
