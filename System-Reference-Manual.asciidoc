@@ -131,7 +131,7 @@ You will need to purchase:
 
 * USB C cable or USB C to USB A cable 
 * MicroSD Card (optional)
-* [Serial cable](https://github.com/beagleboard/beaglebone-ai/wiki/Frequently-Asked-Questions#serial-cable) (optional)
+* Serial cable[https://github.com/beagleboard/beaglebone-ai/wiki/Frequently-Asked-Questions#serial-cable] (optional)
 
 More information or to purchase a replacement heat sink or antenna,
 please go to these web sites: 
@@ -145,7 +145,7 @@ The pre-attached heat sink has M3 holes spaced 20x20 mm. The height of the heat 
 
 If you run all of the accelerators or have an older software image, you'll likely need fan. To find a fan, visit the link to https://github.com/beagleboard/beaglebone-ai/wiki/Frequently-Asked-Questions#fans[fans in the FAQ].
 
-WARNING: BeagleBone AI can run *HOT*! Even without running the accelerators, getting up to 70C is not uncommon.
+CAUTION: BeagleBone AI can run *HOT*! Even without running the accelerators, getting up to 70C is not uncommon.
 
 Official BeagleBone Fan Cape: https://www.newark.com/element14/6100310/beaglebone-ai-fan-cape/dp/50AH3704
 
