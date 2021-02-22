@@ -4,15 +4,17 @@
 * BeagleBone form-factor
 * Gigabit Ethernet
 * microHDMI output
-* 4GB LPDDR4
+* 2-4GB LPDDR4
 * USB Type-C SuperSpeed (dual-role)
-* USB Type-A SuperSpeed (host-only)
+* (1 or 2?) USB Type-A SuperSpeed (host-only)
 * Possibly PCIe over Type-C (mux)
 * Debian-based
 * Roadmap to TI SDK
-* 2x Pi-compatible CSI ribbon header
-* Power connector (not barrel)
-* Add HS USB expansion??
+* CSI ribbon header (either 2x Pi-compatible or breakout to so)
+* Power connector (JST, not barrel)
+* Considers Robotics Cape add-on with
+  * HS USB expansion
+  * mmWAVE RADAR breakout
 
 ### Is Not
 * Includes SubG radio (move to Cape)
