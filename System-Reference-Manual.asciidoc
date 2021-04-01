@@ -2452,6 +2452,8 @@ TODO
 [[beaglebone-black-cape-compatibility]]
 === 8.1 BeagleBone® Black Cape Compatibility
 TODO
+
+See https://elinux.org/Beagleboard:BeagleBone_cape_interface_spec for now.
 [[eeprom]]
 === 8.2 EEPROM
 TODO
