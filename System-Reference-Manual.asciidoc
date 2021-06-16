@@ -157,6 +157,7 @@ TODO: create short-links for any long URLs so that text works.
 This section will describe how to connect the board for use. The board
 can be configured in several different ways. Below we will walk through
 the most common scenarios. 
+NOTE: These connection scenarios are dependent on the software image presently on your BeagleBone® AI. When all else fails, follow the instructions at https://beagleboard.org/upgrade
 
 * xref:tethered-to-a-pc[Tethered to a PC via USB C cable]
 * xref:standalone-wdisplay-and-keyboardmouse[Standalone Desktop with powered USB hub, display, keyboard and mouse]
@@ -205,8 +206,8 @@ image:images/BB_AI_Standalone_setup_750px.jpg[BeagleBone AI Overview]
 4. Plug a 5V 3A USB type-C power supply into BeagleBone® AI's USB type-C
 port.
 5. BeagleBone® AI will boot. No need to enter any passwords.
-6. Desktop will appear on the monitor. Click the "Getting Started" icon.
-7. Follow the instructions in the browser window.
+6. Depending on which software image is loaded, either a Desktop or a login shell will appear on the monitor.
+7. Follow the instructions at https://beagleboard.org/upgrade
 
 [[wireless-connection]]
 ==== 3.2.3 Wireless Connection
