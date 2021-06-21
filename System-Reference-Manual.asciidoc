@@ -176,6 +176,8 @@ devices such as a USB camera. After booting, the board is accessed
 either as a USB storage device or via the browser on the PC. You will
 need Chrome or Firefox on the PC.
 
+NOTE:Start with this image "am57xx-eMMC-flasher-debian-10.3-iot-tidl-armhf-2020-04-06-6gb.img.xz" loaded on your BeagleBone® AI.
+
 1. Locate the USB Type-C connector on BeagleBone® AI
 image:images/BB_AI_USBC_and_3pin_500px.png[BeagleBone AI Overview]
 2. Connect a USB type-C cable to BeagleBone® AI USB type-C port.
@@ -200,6 +202,8 @@ image:images/BB_AI_ss_cloud9_dir_500px.jpg[BeagleBone AI Overview]
 
 image:images/BB_AI_Standalone_setup_750px.jpg[BeagleBone AI Overview]
 
+NOTE:This configuration requires loading the "am57xx-eMMC-flasher-debian-9.13-lxqt-tidl-armhf-2021-05-28-6gb.img.xz" image on the BeagleBone® AI
+ 
 1. Connect a combo keyboard and mouse to BeagleBone® AI's USB host port.
 2. Connect a microHDMI-to-HDMI cable to BeagleBone® AI's microHDMI port.
 3. Connect the microHDMI-to-HDMI cable to an HDMI monitor.
@@ -211,6 +215,8 @@ port.
 
 [[wireless-connection]]
 ==== 3.2.3 Wireless Connection
+
+NOTE:Start with this image "am57xx-eMMC-flasher-debian-10.3-iot-tidl-armhf-2020-04-06-6gb.img.xz" loaded on your BeagleBone® AI.
 
 1. Plug a 5V 3A USB type-C power supply into BeagleBone® AI's USB type-C
 port.
