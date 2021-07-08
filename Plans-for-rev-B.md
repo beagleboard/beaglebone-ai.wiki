@@ -62,3 +62,9 @@
 * LIDAR over 3.3V UART add connector for a popular one on the Robotics Cape
 * How to connect MMWAVE?
 ## Build 4-wheel warehouse rover using 8020.net (https://github.com/mxet/scuttle)
+
+# Headers
+## P8.03
+Originally an eMMC signal on BeagleBone Black, this signal is unlikely to be used by most capes.
+### AA6
+## P8
