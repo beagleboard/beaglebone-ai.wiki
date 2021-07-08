@@ -66,6 +66,7 @@
 # Headers
 ## P8.03
 * Originally an eMMC signal (MMCDAT6) on BeagleBone Black.
+* MMC signals included on M.2 connector in lieu of MMC signals on cape header.
 * Unlikely to be used by most capes.
 ### AA6
 ## P8.04
@@ -112,52 +113,74 @@
 ## P8.13
 * pwm/2.b in the Cape Specification.
 * Used as PWM2B on Robotics Cape.
+### AJ28
 ## P8.14
 * ecap in the Cape Specification.
 * Has ECAP2 on BBAI-A.
+### U26
 ## P8.15
 * ecap in the Cape Specification.
 * Used as QEP4B (PRU based) on Robotics Cape.
 * Used by Ardupilot for radio input using PRU ECAP.
 * Has ECAP1 on BBAI-A.
+* Has QEP2S on BeagleBone Black.
+### AG21
+### AB29
+### AC28
 ## P8.16
 * Used as QEP4A (PRU based) on Robotics Cape.
+* Has QEP2I on BeagleBone Black.
+### AJ25
 ## P8.17
 * Used as GPIO on most capes.
+### V26
 ## P8.18
 * Used as GPIO on most capes.
 * Provides LCDMCLK on BeagleBone Black.
 * Provides ASP0RXFS on BeagleBone Black.
+### AB3
 ## P8.19
 * Used as PWM2A on Robotics Cape.
+### AB2
+* Provides PWM0A.
 ## P8.20
 * See P8.03.
 * MMCCMD on BeagleBone Black.
 * Expected to have PRU I/O.
+### AB2
 ## P8.21
 * See P8.03.
 * MMCCLK on BeagleBone Black.
 * Expected to have PRU I/O.
+### AH25
 ## P8.22
 * See P8.03.
 * MMCDAT5 on BeagleBone Black.
+### U23
 ## P8.23
 * See P8.03.
 * MMCDAT4 on BeagleBone Black.
+### AG25
 ## P8.24
 * See P8.03.
 * MMCDAT1 on BeagleBone Black.
+### Y27
 ## P8.25
 * See P8.03.
 * MMCDAT0 on BeagleBone Black.
+### AH26
 ## P8.26
 * Used as GPIO on most capes.
+### Y29
 ## P8.27
 * LCDVSYNC on BeagleBone Black.
+* DSI on separate header provided in lieu of Parallel LCD support on BBAI-B.
 * Expected to have PRU I/O.
+### AJ27
 ## P8.28
 * LCDPCLK on BeagleBone Black.
 * Expected to have PRU I/O.
+### AB4
 ## P8.29
 * LCDHSYNC on BeagleBone Black.
 * Expected to have PRU I/O.
