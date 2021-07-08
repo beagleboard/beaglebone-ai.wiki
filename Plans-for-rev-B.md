@@ -4,17 +4,16 @@
 * BeagleBone form-factor
 * Gigabit Ethernet
 * microHDMI output
-* 2-4GB LPDDR4
-* USB Type-C SuperSpeed (dual-role)
-* (1 or 2?) USB Type-A SuperSpeed (host-only)
-* Possibly PCIe over Type-C (mux)
+* 8GB LPDDR4 (was 2GB)
+* USB Type-C HighSpeed (dual-role)
+* 2x USB Type-A SuperSpeed (host-only)
 * Debian-based
 * Roadmap to TI SDK
-* CSI ribbon header (either 2x Pi-compatible or breakout to so)
-* Power connector (JST, not barrel)
+* 4-lane CSI ribbon header (Pi-compatible or breakout to 2x 2-lane)
+* 4-lane DSI ribbon header (Pi-compatible)
+* Power connector
 * Considers Robotics Cape add-on with
-  * HS USB expansion
-  * mmWAVE RADAR breakout
+  * 4x HS USB hub for 4x mmWAVE RADAR
 
 ### Is Not
 * Includes SubG radio (move to Cape)
@@ -24,7 +23,7 @@
 # Accessories
 
 ## MMWAVE Grove sensor:
-* Needed.
+* Wanted.
 * Using AOP.
 
 ## LIDAR sensor:
