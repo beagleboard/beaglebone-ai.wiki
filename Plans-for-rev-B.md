@@ -296,6 +296,8 @@
 ## P9.17
 * I2C1SCL on Robotics Cape.
 * Provides SPI0CS0 on BeagleBone Black.
+### V27
+* TODO: this doesn't work
 ## P9.18
 * I2C1SDA on Robotics Cape.
 * Provides SPI0D1 on BeagleBone Black.
