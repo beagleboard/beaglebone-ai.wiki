@@ -124,6 +124,7 @@
 * PWM0B
 * I2C3SCL
 * MCASP11ACLKX
+* GPIO89
 ## P8.14
 * ecap in the Cape Specification.
 * Has ECAP2 on BBAI-A.
@@ -156,12 +157,17 @@
 * Used as GPIO on most capes.
 * Provides ASP0RXFS on BeagleBone Black.
 ### AB3
+* SPI7CS1
+* UART0TX
+* SPI2CS2
+* GPIO122
 ## P8.19
 * Used as PWM2A on Robotics Cape.
 ### V29
 * PWM0A
 * MCASP10AXR1
 * UART3TX
+* GPIO88
 ## P8.20
 * See P8.03.
 * MMCCMD on BeagleBone Black.
@@ -192,47 +198,42 @@
 * Used as GPIO on most capes.
 ### Y29
 ## P8.27
-* LCDVSYNC on BeagleBone Black.
-* DSI on separate header provided in lieu of Parallel LCD support on BBAI-B.
 * Expected to have PRU I/O.
 ### AJ27
 ## P8.28
-* LCDPCLK on BeagleBone Black.
 * Expected to have PRU I/O.
 ### AB4
+* SPI7CS3
+* UART1TX
+* GPIO126
 ## P8.29
-* LCDHSYNC on BeagleBone Black.
 * Expected to have PRU I/O.
 ## P8.30
-* LCDDE on BeagleBone Black.
 * Expected to have PRU I/O.
+### AA4
+* SPI7CS2
+* UART1RX
+* GPIO125
 ## P8.31
-* LCDD14 on BeagleBone Black.
 * Expected to have PRU I/O.
 ## P8.32
-* LCDD15 on BeagleBone Black.
 * Expected to have PRU I/O.
 ## P8.33
-* LCDD13 on BeagleBone Black.
 * Expected to have PRU I/O.
 * Used as QEP1B on Robotics Cape.
 ## P8.34
-* LCDD11 on BeagleBone Black.
 * Expected to have PRU I/O.
 * PWM1B option on BeagleBone Black (not used).
+### 
 ## P8.35
-* LCDD12 on BeagleBone Black.
 * Expected to have PRU I/O.
 * Used as QEP1A on Robotics Cape.
 ## P8.36
-* LCDD10 on BeagleBone Black.
 * Expected to have PRU I/O.
 * PWM1A option on BeagleBone Black (not used).
 ## P8.37
-* LCDD8 on BeagleBone Black.
 * Used as UART5TX on Robotics Cape.
 ## P8.38
-* LCDD9 on BeagleBone Black.
 * Used as UART5RX on Robotics Cape.
 ## P8.39
 * LCDD6 on BeagleBone Black.
@@ -268,14 +269,30 @@
 * UART4RX on Robotics Cape.
 ## P9.12
 * ASP0RXCLK on cTAG Face.
+### AE27
+* MCASP0ACLKR
+* UART3RX
+* PRG0PRU0GPx2
 ## P9.13
 * UART4TX on BeagleBone Black.
 ## P9.14
 * PWM1A on Robotics Cape.
+### U27
+* EHRPWM2A
+* UART3CTS
+* UART6RX
+* GPIO93
+* MCASP11AXR0
 ## P9.15
 * Why did Gerald add a second ball on BeagleBone Black?
 ## P9.16
 * PWM1B on Robotics Cape.
+### U24
+* EHRPWM2B
+* UART3RTS
+* UART6TX
+* GPIO94
+* MCASP11AXR1
 ## P9.17
 * I2C1SCL on Robotics Cape.
 * Provides SPI0CS0 on BeagleBone Black.
@@ -295,13 +312,23 @@
 * SPI0D0 used as MISO on Bela Cape and SPI boot.
 * UART2TX on Robotics Cape.
 * PWM0B on BeagleBone Black (unused).
+### U29
+* EHRPWM1B
+* GPIO91
+* MCASP10AXR2
+* I2C6SCL
 ## P9.22
 * Alternate I2C2SDA on BeagleBone Black (unused).
 * UART2RX on Robotics Cape.
 * SPI0CLK on Bela Cape and SPI boot.
 * PWM0A on BeagleBone Black (unused).
+### U28
+* EHRPWM1A
+* I2C3SDA
+* GPIO90
+* MCASP11FSX
 ## P9.23
-* Used as GPIO-based SPI CS on Robotics Cape.
+* Used as GPIO-based SPI CS for SPI0 on Robotics Cape.
 ## P9.24
 * CAN1RX on Comms Cape.
 * UART1TX on Robotics Cape.
@@ -312,6 +339,16 @@
 * 12/24MHz MCLK on Bela Cape.
 * Expected to have PRU I/O.
 * QEP0S on BeagleBone Black.
+### AC4
+* EQEP0S
+* SPI2D0
+* UART1CTS
+* MCAN3RX
+### W26
+* AUDIOEXTREFCLK2
+* EHRPWM4B
+* GPIO104
+* MCASP10AXR7
 ## P9.26
 * CAN1TX on Comms Cape.
 * UART1RX on Robotics Cape.
@@ -322,29 +359,85 @@
 * QEP0B on Robotics Cape.
 * ASP0RXFS on cTAG FACE.
 * Expected to have PRU I/O.
+### AB1
+* EQEP0B
+* SPI2CLK
+* MCAN2TX
+* SPI0CS3
+* TIMER7
+* UART0RTS
+### AD26
+* MCASP0FSR
+* UART3TX
+* PRG0PRU0GPx3
+* PRG0PWM3A2
 ## P9.28
 * ASP0DOUT on Bela Cape.
 * Expected to have PRU I/O.
 * ECAP2 on BeagleBone Black.
 * SPI1CS0 on Robotics Cape.
+### U2
+* ECAP0
+* SPI2CS3
+* SPI7CS0
+* GPIO1\_11
+### AG28??
 ## P9.29
 * ASP0WCLK (ASP0TXFS) on Bela Cape.
 * SPI1MISO on Robotics Cape.
 * Expected to have PRU I/O.
 * PWM0B on BeagleBone Black (unused).
+### AB25
+* MCASP0FSX
+* SPI3CS2
+* PRG0PRU0GPx10
+* PRG0PWM2B1
+* MCAN10RX
+* PRG0UART0RTS
+* GPIO53
+### V5
+* SPI7D1
+* ECAP2
+* TIMER1
 ## P9.30
 * SPI1MOSI on Robotics Cape.
 * ASP0DIN on Bela Cape.
 * Expected to have PRU I/O.
+### V6
+* SPI7D0
+* ECAP1
+* TIMER0
 ## P9.31
 * SPI1CLK on Robotics Cape.
 * ASP0BCLK (ASP0TXCLK) on Bela Cape.
 * PWM0A on BeagleBone Black (unused).
 * Expected to have PRU I/O.
+### AB26
+* MCASP0CLKX
+* PRG0PRU0GPx9
+* PRG0UART0CTS
+* SPI3CS1
+* MCAN10TX
+* UART6TX
+* GPIO52
+### U3
+* SPI7CLK
 ## P9.41
 * Expected to have PRU I/O.
 * CLKOUT1 on BeagleBone Black.
+### AD5
+* EQEP0I
+* UART1RTS
+* MCAN3TX
+* SPI2D1
 ## P9.42
 * QEP0A on Robotics Cape.
 * SPI1CLK on BeagleBone Black (unused).
 * ECAP0 on BeagleBone Black.
+### AC2
+* EQEP0A
+* TIMER6
+* SPI2CS0
+* SPI0CS0
+* UART0CTS
+* MCAN2RX
