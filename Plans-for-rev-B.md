@@ -9,7 +9,7 @@
 * 2x USB Type-A SuperSpeed (host-only)
 * Debian-based
 * Roadmap to TI SDK
-* 4-lane CSI ribbon header (Pi-compatible or breakout to 2x 2-lane)
+* 2x 4-lane CSI ribbon header (Pi-compatible or breakout to 2x 2-lane)
 * 4-lane DSI ribbon header (Pi-compatible)
 * Power connector
 * Considers Robotics Cape add-on with
@@ -68,6 +68,7 @@
 * MMC signals included on M.2 connector in lieu of MMC signals on cape header.
 * Unlikely to be used by most capes.
 ### AA6
+* 
 ## P8.04
 * See P8.03.
 * MMCDAT7 on BeagleBone Black.
@@ -122,7 +123,6 @@
 * Used as QEP4B (PRU based) on Robotics Cape.
 * Used by Ardupilot for radio input using PRU ECAP.
 * Has ECAP1 on BBAI-A.
-* Has QEP2S on BeagleBone Black.
 ### AG21
 ### AB29
 ### AC28
