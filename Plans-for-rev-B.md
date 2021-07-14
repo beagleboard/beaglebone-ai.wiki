@@ -104,16 +104,26 @@
 * Expected to have PRU output.
 ### AH24
 * Provides EQEP1B.
+* PRG1PRU1GPx4
+* TIMER3
+* MCASP8AXR2/ACLKR
 ## P8.12
 * qep/2.a in the Cape Specification.
 * Used for QEP2A on Robotics Cape.
 * Expected to have PRU output.
 ### AD23
 * Provides EQEP1A.
+* PRG1PRU1GPx3
+* TIMER2
+* MCASP8AXR1
+* MCASP3AFSR
 ## P8.13
 * pwm/2.b in the Cape Specification.
 * Used as PWM2B on Robotics Cape.
-### AJ28
+### V27
+* PWM0B
+* I2C3SCL
+* MCASP11ACLKX
 ## P8.14
 * ecap in the Cape Specification.
 * Has ECAP2 on BBAI-A.
@@ -123,25 +133,35 @@
 * Used as QEP4B (PRU based) on Robotics Cape.
 * Used by Ardupilot for radio input using PRU ECAP.
 * Has ECAP1 on BBAI-A.
+* Has QEP2S on BeagleBone Black.
 ### AG21
+* PRG1PRU1GPx5
+* EQEP1S
+* TIMER4
+* MCASP4AXR0
+* MCAN6RX
 ### AB29
 ### AC28
 ## P8.16
 * Used as QEP4A (PRU based) on Robotics Cape.
 * Has QEP2I on BeagleBone Black.
 ### AJ25
+* PRG1PRU1GPx11
+* EQEP1I
+* MCASP9ACLKX
 ## P8.17
 * Used as GPIO on most capes.
 ### V26
 ## P8.18
 * Used as GPIO on most capes.
-* Provides LCDMCLK on BeagleBone Black.
 * Provides ASP0RXFS on BeagleBone Black.
 ### AB3
 ## P8.19
 * Used as PWM2A on Robotics Cape.
-### AB2
-* Provides PWM0A.
+### V29
+* PWM0A
+* MCASP10AXR1
+* UART3TX
 ## P8.20
 * See P8.03.
 * MMCCMD on BeagleBone Black.
