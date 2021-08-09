@@ -3,7 +3,7 @@
 * Derived from BeagleBone AI rev A2
 * BeagleBone form-factor
 * Gigabit Ethernet
-* microHDMI output
+* mini Display Port output
 * 8GB LPDDR4 (was 2GB)
 * USB Type-C HighSpeed (dual-role)
 * 2x USB Type-A SuperSpeed (host-only)
