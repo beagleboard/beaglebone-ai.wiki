@@ -258,3 +258,71 @@ change will always result in a document change.
 [[document-change-history]]
 === 2.1 Document Change History
 
+[[table-1]]
+.Table 1. Change History
+[cols="1,7,2,1",options="header",]
+|=======================================================================
+|*Rev* |*Changes* |*Date* |*By*
+|A0 |Preliminary |September 2021|JA
+|A1 |Production release |December 2021 |JA
+|=======================================================================
+
+[[board-changes]]
+=== 2.2 Board Changes
+
+[[rev-A0]]
+==== 2.2.1 Rev A0
+
+* ADD
+* section detailing global team testing efforts and problems resoved or determined unresolvable with present hardware
+* Added reset option (GPIO1_8) for Ethernet PHY to avoid possible start-up issue. See https://github.com/beagleboard/beaglebone-ai-64/issues/4.
+* Added series resistors to MMC1 lines and depopulated C24.
+* Connected pin A6 of J5 on U13 (eMMC IC) to DGND.
+* Changed USB1_VBUS series resistor to 0 ohm.
+* Change required PCB revision to C1.
+
+This is the initial prototype release of the board. We will be tracking
+changes from this point forward.
+
+[[connecting-up-your-beaglebone-ai-64]]
+== 3.0 Connecting Up Your BeagleBone AI-64
+
+This section provides instructions on how to hook up your board. This
+beagle requires  USB  C power.
+Recommend https://www.digikey.com/en/products/detail/raspberry-pi/RPI-USB-C-power-supply-White-US/10258760
+
+1.  Tethered to a PC and
+2.  As a standalone development platform in a desktop PC configuration with power supply
+
+[[whats-in-the-box]]
+=== 3.1 What’s In the Box
+
+In the box you will find three main items as shown in <<figure-1>>.
+
+* BeagleBone AI-64
+* A USB to USB Type C Cable
+* Instruction card with link to the support WIKI address.
+
+This is sufficient for the tethered scenario and creates an out of box
+experience where the board can be used immediately with no other
+equipment needed.
+
+[[figure-1,Figure 1]]
+.Figure 1. In The Box
+image:media/image7.jpg[media/image7.jpg,title="media/image7.jpg",width=574,height=399]
+
+[[main-connection-scenarios]]
+=== 3.2 Main Connection Scenarios
+
+This section will describe how to connect the board for use. This
+section is basically a slightly more detailed description of the Quick
+Start Guide that came in the box. There is also a Quick Start Guide
+document on the board that should also be referred to. The intent here
+is that someone looking to purchase the board will be able to read this
+section and get a good idea as to what the initial set up will be like.
+
+The board can be configured in several different ways, but we will
+discuss the two most common scenarios as described in the Quick Start
+Guide card that comes in the box.
+
+* Tethered to a PC via the USB cable
