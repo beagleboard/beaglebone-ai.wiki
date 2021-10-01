@@ -1,3 +1,4 @@
+
 = BeagleBone AI-64 System Reference Manual
 :xrefstyle: full
 :table-caption!: 
@@ -10,7 +11,7 @@
 
 image:media/image1.jpg[media/image1.jpg,title="media/image1.jpg",width=598,height=400,align="center"]
 
-[.text-center]
+[.text-center]Micron 512MB DDR3L
 *Revision 1*
 
 [.text-center]
@@ -784,14 +785,11 @@ layout of the board.
 .Figure 18. Key Components
 image:media/image29.jpg[media/image29.jpg,title="media/image29.jpg",width=575,height=417]
 
-* *Sitara AM3358BZCZ100* is the processor for the board.
-* *Micron 512MB DDR3L* or**Kingston 512mB DDR3** is the Dual Data Rate
-RAM memory.
-* *TPS65217C PMIC* provides the power rails to the various components on
-the board.
+* *TI J721E DRA829/TDA4VM/AM752x* is the processor for the board.
+* *4GB LPDDR4L is the Dual Data Rate RAM memory.
 * *SMSC Ethernet PHY* is the physical interface to the network.
-* *Micron eMMC* is an onboard MMC chip that holds up to 4GB of data.
-* *HDMI* Framer provides control for an HDMI or DVI-D display with an
+* *Micron eMMC* is an onboard MMC chip that holds up to 16GB of data.
+* *uDP* Framer provides control for a DP, HDMI or DVI-D display with an
 adapter.
 
 [[beaglebone-ai-64-high-level-specification]]
@@ -813,7 +811,7 @@ image:media/image30.jpg[media/image30.jpg,title="media/image30.jpg",width=512,he
 [[processor]]
 === 5.2 Processor
 
-The revision B and later boards have moved to the Sitara AM3358BZCZ100
+The revision A and later boards have moved to the TI J721E DRA829/TDA4VM/AM752x
 device.
 
 [[memory]]
@@ -1050,3 +1048,4 @@ the eMMC.
 functions are not supported.
 
 For more information on cape support refer to <<section-9>>.
+
