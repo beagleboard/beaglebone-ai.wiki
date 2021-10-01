@@ -11,7 +11,7 @@
 
 image:media/image1.jpg[media/image1.jpg,title="media/image1.jpg",width=598,height=400,align="center"]
 
-[.text-center]Micron 512MB DDR3L
+[.text-center]
 *Revision 1*
 
 [.text-center]
