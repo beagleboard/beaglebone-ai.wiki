@@ -11,7 +11,7 @@
 
 image:media/image1.jpg[media/image1.jpg,title="media/image1.jpg",width=598,height=400,align="center"]
 
-[.text-center]
+[.text-center]Micron 512MB DDR3L
 *Revision 1*
 
 [.text-center]
@@ -902,12 +902,12 @@ warm reset only and will not force a boot mode_ _change._
 [[power-management]]
 === 5.4 Power Management
 
-The *TPS65217C* power management device is used along with a separate
-LDO to provide power to the system. The**TPS65217C** version provides
+The *TPS659411 and TPS659413* power management device is used along with a separate
+LDO to provide power to the system. The**TPS659411 and TPS659413** version provides
 for the proper voltages required for the DDR3L. This is the same device
 as used on the original BeagleBone with the exception of the power rail
 configuration settings which will be changed in the internal EEPROM to
-the *TPS65217C* to support the new voltages.
+the *TPS659411 and TPS659413* to support the new voltages.
 
 DDR3L requires 1.5V instead of 1.8V on the DDR2 as is the case on the
 original BeagleBone. The 1.8V regulator setting has been changed to 1.5V
@@ -956,7 +956,7 @@ The board can be powered from two different sources:
 
 The USB cable is shipped with each board. This port is limited to 500mA
 by the Power Management IC. It is possible to change the settings in the
-*TPS65217C* to increase this current, but only after the initial boot.
+*TPS659411 and TPS659413* to increase this current, but only after the initial boot.
 And, at that point the PC most likely will complain, but you can also
 use a dual connector USB cable to the PC to get to 1A.
 
@@ -1076,12 +1076,12 @@ board.
 image:media/image31.png[media/image31.png,title="media/image31.png",width=417,height=278]
 
 This section describes the power section of the design and all the
-functions performed by the *TPS65217C*.
+functions performed by the *TPS659411 and TPS659413*.
 
-[[tps65217c-pmic]]
-==== 6.1.1 TPS65217C PMIC
+[[TPS659411 and TPS659413-pmic]]
+==== 6.1.1 TPS659411 and TPS659413 PMIC
 
-The main Power Management IC (PMIC) in the system is the *TPS65217C*
+The main Power Management IC (PMIC) in the system is the *TPS659411 and TPS659413*
 which is a single chip power management IC consisting of a linear
 dual-input power path, three step-down converters, and four LDOs. LDO
 stands for Low Drop Out. If you want to know more about an LDO, you can
@@ -1108,25 +1108,25 @@ up to 285mA each.
 By default only LDO1 is always ON but any rail can be configured to
 remain up in SLEEP state. In particular the DCDC converters can remain
 up in a low-power PFM mode to support processor suspend mode. The
-*TPS65217C* offers flexible power-up and power-down sequencing and
+*TPS659411 and TPS659413* offers flexible power-up and power-down sequencing and
 several house-keeping functions such as power-good output, pushbutton
 monitor, hardware reset function and temperature sensor to protect the
 battery.
 
-For more information on the *TPS65217C*, refer to
-http://www.ti.com/product/tps65217C[_http://www.ti.com/product/tps65217C_.]
+For more information on the *TPS659411 and TPS659413*, refer to
+http://www.ti.com/product/TPS659411 and TPS659413[_http://www.ti.com/product/TPS659411 and TPS659413_.]
 
-<<figure-22>> is the high level block diagram of the **TPS65217C**.
+<<figure-22>> is the high level block diagram of the **TPS659411 and TPS659413**.
 
 [[figure-22,Figure 22]]
-.Figure 22. TPS65217C Block Diagram
+.Figure 22. TPS659411 and TPS659413 Block Diagram
 image:media/image37.png[media/image37.png,title="media/image37.png",width=550,height=629]
 
 [[dc-input]]
 ==== 6.1.2 DC Input
 
 <<figure-23>> below shows how the DC input is connected to
-the **TPS65217C**.
+the **TPS659411 and TPS659413**.
 
 [[figure-23,Figure 23]]
 .Figure 23. TPS65217 DC Connection
@@ -1150,9 +1150,9 @@ the 5VDC jack on the board.
 The board can also be powered from the USB port. A typical USB port is
 limited to 500mA max. When powering from the USB port, the VDD_5V rail
 is not provided to the expansion headers, so capes that require the 5V
-rail to supply the cape direct, bypassing the *TPS65217C*, will not have
+rail to supply the cape direct, bypassing the *TPS659411 and TPS659413*, will not have
 that rail available for use. The 5VDC supply from the USB port is
-provided on the SYS_5V, the one that comes from the**TPS65217C**, rail
+provided on the SYS_5V, the one that comes from the**TPS659411 and TPS659413**, rail
 of the expansion header for use by a cape. *Figure 24* is the connection
 of the USB power input on the PMIC.
 
@@ -1164,10 +1164,10 @@ image:media/image96.png[media/image96.png,title="media/image96.png",width=519,he
 ==== 6.1.4 Power Selection
 
 The selection of either the 5VDC or the USB as the power source is
-handled internally to the *TPS65217C* and automatically switches to 5VDC
+handled internally to the *TPS659411 and TPS659413* and automatically switches to 5VDC
 power if both are connected. SW can change the power configuration via
 the I2C interface from the processor. In addition, the SW can read
-the**TPS65217C** and determine if the board is running on the 5VDC input
+the**TPS659411 and TPS659413** and determine if the board is running on the 5VDC input
 or the USB input. This can be beneficial to know the capability of the
 board to supply current for things like operating frequency and
 expansion cards.
@@ -1179,11 +1179,11 @@ input.
 [[power-button-1]]
 ==== 6.1.5 Power Button
 
-A power button is connected to the input of the *TPS65217C*. This is a
+A power button is connected to the input of the *TPS659411 and TPS659413*. This is a
 momentary switch, the same type of switch used for reset and boot
 selection on the board.
 
-If you push the button the *TPS65217C* will send an interrupt to the
+If you push the button the *TPS659411 and TPS659413* will send an interrupt to the
 processor. It is up to the processor to then pull the**PMIC_POWER_EN**
 pin low at the correct time to power down the board. At this point, the
 PMIC is still active, assuming that the power input was not removed.
@@ -1205,7 +1205,7 @@ power cycle.
 ==== 6.1.6 Battery Access Pads
 
 Four pads are provided on the board to allow access to the battery pins
-on the *TPS65217C*. The pads can be loaded with a 4x4 header or you may
+on the *TPS659411 and TPS659413*. The pads can be loaded with a 4x4 header or you may
 just wire a battery into the pads. In addition they could provide access
 via a cape if desired. The four signals are listed below in <<table-3>>.
 
@@ -1225,13 +1225,13 @@ battery temperature.
 |*GND* |TP8 |System ground.
 |=======================================================================
 
-There is no fuel gauge function provided by the *TPS65217C*. That would
+There is no fuel gauge function provided by the *TPS659411 and TPS659413*. That would
 need to be added if that function was required. If you want to add a
 fuel gauge, and option is to use 1-wire SPI or I2C device. You will need
 to add this using the expansion headers and place it on an expansion
 board.
 
-*NOTE: Refer to the TPS65217C documentation* +
+*NOTE: Refer to the TPS659411 and TPS659413 documentation* +
 *before connecting anything to these pins.*
 
 [[section-6-1-7,Section 6.1.7 Power Consumption]]
@@ -1270,21 +1270,21 @@ on and microSD/eMMC accesses.
 [[processor-interfaces]]
 ==== 6.1.8 Processor Interfaces
 
-The processor interacts with the *TPS65217C* via several different
+The processor interacts with the *TPS659411 and TPS659413* via several different
 signals. Each of these signals is described below.
 
 [[i2c0]]
 ===== 6.1.8.1 I2C0
 
-I2C0 is the control interface between the processor and the *TPS65217C*.
-It allows the processor to control the registers inside the**TPS65217C**
+I2C0 is the control interface between the processor and the *TPS659411 and TPS659413*.
+It allows the processor to control the registers inside the**TPS659411 and TPS659413**
 for such things as voltage scaling and switching of the input rails.
 
 [[pmc_powr_en]]
 ===== 6.1.8.2 PMIC_POWR_EN
 
 On power up the *VDD_RTC* rail activates first. After the RTC circuitry
-in the processor has activated it instructs the**TPS65217C** to initiate
+in the processor has activated it instructs the**TPS659411 and TPS659413** to initiate
 a full power up cycle by activating the *PMIC_POWR_EN* signal by taking
 it HI. When powering down, the processor can take this pin low to start
 the power down process.
@@ -1309,9 +1309,9 @@ processor reset.
 [[wakeup]]
 ===== 6.1.8.5 WAKEUP
 
-The WAKEUP signal from the *TPS65217C* is connected to the**EXT_WAKEUP**
+The WAKEUP signal from the *TPS659411 and TPS659413* is connected to the**EXT_WAKEUP**
 signal on the processor. This is used to wake up the processor when it
-is in a sleep mode. When an event is detected by the *TPS65217C*, such
+is in a sleep mode. When an event is detected by the *TPS659411 and TPS659413*, such
 as the power button being pressed, it generates this signal.
 
 [[pmic_int]]
@@ -1327,7 +1327,7 @@ support.
 ==== 6.1.9 Power Rails
 
 <<figure-25>> shows the connections of each of the rails from
-the **TPS65217C**.
+the **TPS659411 and TPS659413**.
 
 [[figure-25,Figure 25]]
 .Figure 25. Power Rails
@@ -1337,12 +1337,12 @@ image:media/image39.jpg[media/image39.jpg,title="media/image39.jpg",width=562,he
 
 The *VRTC* rail is a 1.8V rail that is the first rail to come up in the
 power sequencing. It provides power to the RTC domain on the processor
-and the I/O rail of the **TPS65217C**. It can deliver up to 250mA
+and the I/O rail of the **TPS659411 and TPS659413**. It can deliver up to 250mA
 maximum.
 
 ===== 6.1.9.2 VDD_3V3A Rail
 
-The *VDD_3V3A* rail is supplied by the **TPS65217C** and provides the
+The *VDD_3V3A* rail is supplied by the **TPS659411 and TPS659413** and provides the
 3.3V for the processor rails and can provide up to 400mA.
 
 ===== 6.1.9.3 VDD_3V3B Rail
@@ -1393,28 +1393,28 @@ Instruments.
 .Figure 26. Power Rail Power Up Sequencing
 image:media/image40.png[media/image40.png,title="media/image40.png",width=547,height=397]
 
-<<figure-27>> the voltage rail sequencing for the**TPS65217C** as it
+<<figure-27>> the voltage rail sequencing for the**TPS659411 and TPS659413** as it
 powers up and the voltages on each rail. The power sequencing starts at
-15 and then goes to one. That is the way the *TPS65217C* is configured.
-You can refer to the TPS65217C datasheet for more information.
+15 and then goes to one. That is the way the *TPS659411 and TPS659413* is configured.
+You can refer to the TPS659411 and TPS659413 datasheet for more information.
 
 [[figure-27,Figure 27]]
-.Figure 27. TPS65217C Power Sequencing Timing
+.Figure 27. TPS659411 and TPS659413 Power Sequencing Timing
 image:media/image41.png[media/image41.png,title="media/image41.png",width=225,height=188]
 
 [[power-led]]
 ==== 6.1.10 Power LED
 
-The power LED is a blue LED that will turn on once the *TPS65217C* has
+The power LED is a blue LED that will turn on once the *TPS659411 and TPS659413* has
 finished the power up procedure. If you ever see the LED flash once,
-that means that the**TPS65217C** started the process and encountered an
+that means that the**TPS659411 and TPS659413** started the process and encountered an
 issue that caused it to shut down. The connection of the LED is shown in
 <<figure-25>>.
 
-[[tps65217c-power-up-process]]
-==== 6.1.11 TPS65217C Power Up Process
+[[TPS659411 and TPS659413-power-up-process]]
+==== 6.1.11 TPS659411 and TPS659413 Power Up Process
 
-<<figure-28>> shows the interface between the **TPS65217C** and the
+<<figure-28>> shows the interface between the **TPS659411 and TPS659413** and the
 processor. It is a cut from the PDF form of the schematic and reflects
 what is on the schematic.
 
@@ -1422,43 +1422,43 @@ what is on the schematic.
 .Figure 28. Power Processor Interfaces
 image:media/image42.jpg[media/image42.jpg,title="media/image42.jpg",width=575,height=185]
 
-When voltage is applied, DC or USB, the *TPS65217C* connects the power
+When voltage is applied, DC or USB, the *TPS659411 and TPS659413* connects the power
 to the SYS output pin which drives the switchers and LDOs in
-the **TPS65217C**.
+the **TPS659411 and TPS659413**.
 
 At power up all switchers and LDOs are off except for the *VRTC LDO*
 (1.8V), which provides power to the VRTC rail and controls
 the **RTC_PORZn** input pin to the processor, which starts the power up
 process of the processor. Once the RTC rail powers up, the *RTC_PORZn*
-pin, driven by the *LDO_PGOOD* signal from the *TPS65217C*, of the
+pin, driven by the *LDO_PGOOD* signal from the *TPS659411 and TPS659413*, of the
 processor is released.
 
 Once the *RTC_PORZn* reset is released, the processor starts the
 initialization process. After the RTC stabilizes, the processor launches
 the rest of the power up process by activating the**PMIC_POWER_EN**
-signal that is connected to the *TPS65217C* which starts the *TPS65217C*
+signal that is connected to the *TPS659411 and TPS659413* which starts the *TPS659411 and TPS659413*
 power up process.
 
-The *LDO_PGOOD* signal is provided by the**TPS65217C** to the processor.
-As this signal is 1.8V from the *TPS65217C* by virtue of the *TPS65217C*
+The *LDO_PGOOD* signal is provided by the**TPS659411 and TPS659413** to the processor.
+As this signal is 1.8V from the *TPS659411 and TPS659413* by virtue of the *TPS659411 and TPS659413*
 VIO rail being set to 1.8V, and the *RTC_PORZ* signal on the processor
 is 3.3V, a voltage level shifter, *U4*, is used. Once the LDOs and
-switchers are up on the *TPS65217C*, this signal goes active releasing
-the processor. The LDOs on the *TPS65217C* are used to power the VRTC
+switchers are up on the *TPS659411 and TPS659413*, this signal goes active releasing
+the processor. The LDOs on the *TPS659411 and TPS659413* are used to power the VRTC
 rail on the processor.
 
 [[processor-control-interface]]
 ==== 6.1.12 Processor Control Interface
 
 <<figure-28>> above shows two interfaces between the processor and
-the**TPS65217C** used for control after the power up sequence has
+the**TPS659411 and TPS659413** used for control after the power up sequence has
 completed.
 
 The first is the *I2C0* bus. This allows the processor to turn on and
 off rails and to set the voltage levels of each regulator to supports
 such things as voltage scaling.
 
-The second is the interrupt signal. This allows the *TPS65217C* to alert
+The second is the interrupt signal. This allows the *TPS659411 and TPS659413* to alert
 the processor when there is an event, such as when the power button is
 pressed. The interrupt is an open drain output which makes it easy to
 interface to 3.3V of the processor.
@@ -1486,7 +1486,7 @@ will keep the RTC active and provide for the wakeup interfaces to be
 active to respond to a wake up event.
 
 The *VDDS_DDR* rail to the DDR3L is provided by the 1.5V rail of
-the **TPS65217C** and with *VDDS_DDR* active, the DDR3L can be placed in
+the **TPS659411 and TPS659413** and with *VDDS_DDR* active, the DDR3L can be placed in
 a self refresh mode by the processor prior to power down which allows
 the memory data to be saved.
 
@@ -1498,7 +1498,7 @@ release. The plan is to include it in future releases.
 For a mode where the lowest power is possible without going to sleep,
 this mode allows the voltage on the ARM processor to be lowered along
 with slowing the processor frequency down. The I2C0 bus is used to
-control the voltage scaling function in the *TPS65217C*.
+control the voltage scaling function in the *TPS659411 and TPS659413*.
 
 [[sitara-am3358bzcz100-processor]]
 === 6.2 TI J721E DRA829/TDA4VM/AM752x Processor
@@ -1585,7 +1585,7 @@ image:media/image44.png[media/image44.png,title="fig:media/image44.png",width=57
 ==== 6.2.5 Reset Circuitry
 
 <<figure-31>> is the board reset circuitry. The initial power on reset is
-generated by the **TPS65217C** power management IC. It also handles the
+generated by the **TPS659411 and TPS659413** power management IC. It also handles the
 reset for the Real Time Clock.
 
 The board reset is the SYS_RESETn signal. This is connected to the
@@ -1596,7 +1596,7 @@ processor and to the system.
 On the revision A5D board, a change was made. On power up, the
 NRESET_INOUT signal can act as an output. In this instance it can cause
 the SYS_RESETn line to go high prematurely. In order to prevent this,
-the PORZn signal from the TPS65217C is connected to the SYS_RESETn line
+the PORZn signal from the TPS659411 and TPS659413 is connected to the SYS_RESETn line
 using an open drain buffer. These ensure that the line does not
 momentarily go high on power up.
 
@@ -1695,7 +1695,7 @@ LOAD MODE command. ODT is referenced to VREFCA.
 ==== 6.2.8 Power Rails
 
 The *DDR3L* memory device and the DDR3 rails on the processor are
-supplied by the**TPS65217C**. Default voltage is 1.5V but can be scaled
+supplied by the**TPS659411 and TPS659413**. Default voltage is 1.5V but can be scaled
 down to 1.35V if desired.
 
 [[vref]]
@@ -3380,7 +3380,7 @@ NOTES:
 
 In the table are the following notations:
 
-*PWR_BUT* is a 5V level as pulled up internally by the TPS65217C. It is
+*PWR_BUT* is a 5V level as pulled up internally by the TPS659411 and TPS659413. It is
 activated by pulling the signal to GND.
 
 *NOTE: DO NOT APPLY VOLTAGE TO ANY I/O PIN WHEN POWER IS NOT SUPPLIED TO
