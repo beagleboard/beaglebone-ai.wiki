@@ -275,11 +275,6 @@ change will always result in a document change.
 
 * ADD
 * section detailing global team testing efforts and problems resoved or determined unresolvable with present hardware
-* Added reset option (GPIO1_8) for Ethernet PHY to avoid possible start-up issue. See https://github.com/beagleboard/beaglebone-ai-64/issues/4.
-* Added series resistors to MMC1 lines and depopulated C24.
-* Connected pin A6 of J5 on U13 (eMMC IC) to DGND.
-* Changed USB1_VBUS series resistor to 0 ohm.
-* Change required PCB revision to C1.
 
 This is the initial prototype release of the board. We will be tracking
 changes from this point forward.
@@ -291,8 +286,8 @@ This section provides instructions on how to hook up your board. This
 beagle requires  USB  C power.
 Recommend https://www.digikey.com/en/products/detail/raspberry-pi/RPI-USB-C-power-supply-White-US/10258760
 
-1.  Tethered to a PC and
-2.  As a standalone development platform in a desktop PC configuration with power supply
+1.  Tethered to a PC and 
+2.  As a standalone development platform in a desktop PC configuration with a Display Port Monitor, power supply, keyboard, and mouse 
 
 [[whats-in-the-box]]
 === 3.1 What’s In the Box
@@ -301,6 +296,7 @@ In the box you will find three main items as shown in <<figure-1>>.
 
 * BeagleBone AI-64
 * A USB to USB Type C Cable
+
 * Instruction card with link to the support WIKI address.
 
 This is sufficient for the tethered scenario and creates an out of box
@@ -420,35 +416,31 @@ Optionally an Ethernet cable can also be used for network access.
 In order to use the board in this configuration, you will need the
 following accessories:
 
-* (1) 5VDC 1A power supply
-* (1) HDMI monitor or a DVI-D monitor. (*NOTE:* Only HDMI will give you
-audio capability).
-* (1) Micro HDMI to HDMI cable or a Micro HDMI to DVI-D adapter.
+* (1) 5VDC 3A power supply
+* (1) Display Port monitor  (or a recommended uDP to HDMI or VGA adapter.
+* (1) uDP to DP cable.
 * (1) USB wireless keyboard and mouse combo.
 * (1) USB HUB (OPTIONAL). The board has only one USB host port, so you
 may need to use a USB Hub if your keyboard and mouse requires two ports.
 
 For an up-to-date list of confirmed working accessories please go to
-http://elinux.org/BeagleBone_Black_Accessories[_http://elinux.org/BeagleBone_Black_Accessories_]
+(insert web links here)
 
 [[connecting-up-the-board]]
 ==== 3.4.2 Connecting Up the Board
 
-1. Connect the big end of the HDMI cable as shown in <<figure-7>> to your
-HDMI monitor. Refer to your monitor Owner’s Manual for the location of
-your HDMI port. If you have a DVI-D Monitor go to *Step 3*, otherwise
-proceed to *Step 4.*
+1. Connect the monitor
 +
 [[figure-7,Figure 7]]
-.Figure 7. Connect microHDMI Cable to the Monitor
+.Figure 7. Connect microDP Cable to the Monitor
 image:media/image13.jpg[media/image13.jpg,title="media/image13.jpg",width=260,height=95,align="center"]
-2.  If you have a DVI-D monitor you must use a DVI-D to HDMI adapter in
-addition to your HDMI cable. An example is shown in <<figure-8>> below
-from two perspectives. If you use this configuration, you will not have
-audio support.
+2.  If you have an HDMI or VGA monitor connect your adaptor as shown in. <<figure-8>> below
+from two perspectives. 
+
 +
 [[figure-8,Figure 8]]
-.Figure 8. DVI-D to HDMI Adapter
+.Figure 8. microDP to HDMI Adapter
+(insert pictures.)
 image:media/image14.jpg[media/image14.jpg,title="media/image14.jpg",width=243,height=140,align="center"]
 3.  If you have a single wireless keyboard and mouse combination such as
 seen in <<figure-9>> below, you need to plug the receiver in the USB host
@@ -493,7 +485,7 @@ connector is on the bottom side of the board as shown in <<figure-14>>
 below.
 +
 [[figure-14,Figure 14]]
-.Figure 14. Connect microHDMI Cable to the Board
+.Figure 14. Connect microDP Cable to the Board
 image:media/image26.jpg[media/image26.jpg,title="media/image26.jpg",width=540,height=227,align="center"]
 +
 The connector is fairly robust, but we suggest that you not use the
@@ -591,24 +583,21 @@ much as possible. There are several areas where there are differences
 between the two designs. These differences are listed below, along with
 the reasons for the differences.
 
-* Sitara AM3358BZCZ100, 1GHZ, processor.
-** Sorry, we just had to make it faster.
-* 512MB DDR3L
-** _Cost reduction_
-** Performance boost
+* J721E DRA829/TDA4VM/AM752x, 2GHZ, 64 Bit, processor.
+** Sorry, we just had to make it WAY faster.
+* 4GB LPDDR4
+** _Cost reduction ???_
+** Performance boost!!!
 ** Memory size increase
 ** Lower power
-* No Serial port by default.
+* Debug TTL serial.
 ** _Cost reduction_
 ** Can be added by buying a TTL to USB Cable that is widely available
 ** Single largest cost reduction action taken
-* No JTAG emulation over USB.
-** _Cost reduction._ JTAG header is not populated, but can easily be
-mounted.
-* EEPROM Reduced from 32KB to 4KB
+* EEPROM Reduced from 4KB to 1KB
 ** _Cost Reduction_
 * Onboard Managed NAND (eMMC)
-** 4GB
+** 16GB
 ** _Cost reduction_
 ** Performance boost x8 vs. x4 bits
 ** Performance boost due to deterministic properties vs. microSD card
@@ -626,10 +615,10 @@ removed
 ** __Cost reduction,__space reduction
 ** Four pins were added to provide access to the battery charger
 function.
-* HDMI interface onboard
+* Display Port interface onboard
 ** Feature addition
 ** Audio and video capable
-** Micro HDMI
+** Micro DP
 * No three function USB cable
 ** _Cost reduction_
 * GPIO3_21 has a 24.576 MHZ clock on it.
@@ -655,30 +644,77 @@ that make up the board.
 [cols="1h,3",options="header",]
 |=======================================================================
 | |*Feature*
-|*Processor* |Sitara AM3358BZCZ100 1GHz, 2000 MIPS
+|*Processor* | TI J721E DRA829/TDA4VM/AM752x  2GHz, 4000 MIPS
+
+I’m not going to list all specifications of this monster SoC, and we’ll do with J721E highlights instead:
+
+CPU
+Dual Cortex-A72 up to 2.0 GHz in a single cluster
+Up to three clusters of lockstep capable dual Cortex-R5F MCUs @ 1.0 GHz
+AI Accelerator / DSP
+Deep-learning Matrix Multiply Accelerator (MMA) @ up to 1.0 GHz (8 TOPS for 8-bit inference)
+C7x floating-point Vector DSP @ up to 1.0 GHz (80 GFLOPS)
+Up to two TMS320C66x floating-point DSPs @ up to 1.35 GHz (40 GFLOPS)
+Multimedia
+GPU – Imagination PowerVR Rogue 8XE GE8430 GPU
+Vision Processing Accelerator (VPAC) with image signal processor
+Depth and Motion Processing Accelerator (DMPAC)
+1x dual-core multi-standard HD Video Decoder
+1x dual-core multi-standard HD Video Encoder
+Memory I/F –
+Storage I/F – 1x Octal SPI (OSPI), GPMC for 8-/16-bit parallel NOR or NAND flash, 3x MMC/SD controllers, 1x UFS interface
+Two Navigator Subsystems (NAVSS) for data movement and control
+System MMU (SMMU) Version 3.0 and advanced virtualization capabilities.
+Peripherals
+Display – 1x eDP/DP, 1x MIPI DSI, and up to 2x DPI interfaces.
+Camera –  2x 4-lane MIPI CSI 2.0 Rx (camera receiver), 1x 4-lane MIPI CSI 2.0 Tx (camera transmitter)
+Audio – 12x MCASP (Multichannel Audio Serial Port)  supporting up to 16 channels
+Networking
+Up to 2x Gigabit Industrial Communication Subsystems (ICSSG), each with dual PRUs and dual RTUs
+Integrated Ethernet switch supporting up to a total of 8 external ports in addition to legacy Ethernet switch of up to 2 ports.
+Up to 4 PCIe GEN3 controllers
+2x USB 3.0 Dual-role device subsystems
+16 MCANs, 12 McASP, eMMC and SD, UFS, OSPI/HyperBus memory controller, QSPI,
+3x I3C, 12x I2C, 11x master/slave MCSPI, 12x UART, 10x GPIO modules
+Security
+2x hardware accelerator blocks containing AES/DES/SHA/MD5 called SA2UL management
+Secure Boot Management
+Public Key Accelerator (PKA) for large vector math operation
+Trusted Execution Environment (TEE)
+Secure storage support
+On-the-fly encryption and authentication support for OSPI interface
+Manufacturing Process – 16-nm FinFET technology
+Package – 24 x 24 mm, 0.8-mm pitch, 827-pin FCBGA (ALF), enables IPC class 3 PCB routing
+The device is partitioned into three functional domains, each containing specific processing cores and peripherals:
+Wake-up (WKUP) domain
+Microcontroller (MCU) domain with one of the dual Cortex-R5 cluster
+MAIN domain
+
+
 
 |*Graphics Engine* |SGX530 3D, 20M Polygons/S
+See Processor data sheet at https://www.ti.com/lit/gpn/dra829v
 
-|*SDRAM Memory* |512MB DDR3L 800MHZ
+|*SDRAM Memory* |4GB LPDDR4 1000MHZ
 
-|*Onboard Flash* |4GB, 8bit Embedded MMC
+|*Onboard Flash* |16GB, 8bit Embedded MMC
 
-|*PMIC* |TPS65217C PMIC regulator and one additional LDO.
+|*PMIC* |TPS659411 and TPS659413 PMICs regulator and one additional LDO.
 
-|*Debug Support* |Optional Onboard 20-pin CTI JTAG, Serial Header
+|*Debug Support* | 3 pin Serial Header
 
-|*Power Source* |miniUSB USB or DC Jack
+|*Power Source* | USB C or DC Jack
 
-|*PCB* |3.4” x 2.1”
+|*PCB* | This beagle is not the standard 3.4” x 2.1”
 
 |*Indicators* |1-Power, 2-Ethernet, 4-User Controllable LEDs
 
-|*HS USB 2.0 Client Port* |Access to USB0, Client mode via miniUSB
+|*HS USB 2.0 Client Port* |Access to USB0, Client mode via USB-C
 
-|*HS USB 2.0 Host Port* |Access to USB1, Type A Socket, 500mA LS/FS/HS
+|*HS USB 2.0 Host Port* |Access to USB1 & USB2, Type A Socket, 500mA LS/FS/HS
 
-|*Serial Port* |UART0 access via 6 pin 3.3V TTL Header. Header is
-populated
+|*Serial Port* |UART0 access via 3 pin 3.3V TTL micro Header. micro Header is
+populated cable was supplied
 
 |*Ethernet* |10/100, RJ45
 
@@ -688,10 +724,9 @@ populated
 Boot Button +
 Power Button
 
-|*Video Out* |16b HDMI, 1280x1024 (MAX) +
-1024x768,1280x720,1440x900 ,1920x1080@24Hz w/EDID Support
+|*Video Out* | uDP ,Unknown supported resolutions.
 
-|*Audio* |Via HDMI Interface, Stereo
+|*Audio* |Via uDP Interface, Stereo
 
 |*Expansion Connectors* |Power 5V, 3.3V , VDD_ADC(1.8V) +
 3.3V I/O on all signals +
@@ -700,7 +735,7 @@ AIN _(1.8V MAX)_, 4 Timers, 4 Serial Ports, CAN0, +
 EHRPWM(0,2),XDMA Interrupt, Power button, Expansion Board ID (Up to 4
 can be stacked)
 
-|*Weight* |1.4 oz (39.68 grams)
+|*Weight* | )
 
 |*Power* |Refer to <<section-6-1-7>>
 |=======================================================================
@@ -727,7 +762,7 @@ image:media/image28.jpg[media/image28.jpg,title="media/image28.jpg",width=509,he
 sequence and is used to power down the board.
 * *10/100 Ethernet* is the connection to the LAN.
 * *Serial Debug* is the serial debug port.
-* *USB Client* is a miniUSB connection to a PC that can also power the
+* *USB Client* is a USB-C connection to a PC that can also power the
 board.
 * *BOOT switch* can be used to force a boot from the microSD card if the
 power is cycled on the board, removing power and reapplying the power to
@@ -735,7 +770,7 @@ the board..
 * There are four blue **LED**S that can be used by the user.
 * *Reset Button* allows the user to reset the processor.
 * *microSD* slot is where a microSD card can be installed.
-* *microHDMI* connector is where the display is connected to.
+* *microDP* connector is where the display is connected to.
 * *USB Host* can be connected different USB interfaces such as Wi-Fi,
 BT, Keyboard, etc.
 
@@ -787,18 +822,13 @@ device.
 Described in the following sections are the three memory devices found
 on the board.
 
-[[mb-ddr3l]]
-==== 5.3.1 512MB DDR3L
+[[mb-ddr4l]]
+==== 5.3.1 4GB LPDDR4
 
-A single 256Mb x16 DDR3L 4Gb (512MB) memory device is used. The memory
-used is is one of two devices:
+A single 512Gb x16 LPDDR4 4Gb memory device is used. The memory
+used is is:
 
-* MT41K256M16HA-125 from Micron
-* D2516EC4BXGGB from Kingston
-
-It will operate at a clock frequency of 400MHz yielding an effective
-rate of 800MHZ on the DDR3L bus allowing for 1.6GB/S of DDR3L memory
-bandwidth.
+* Q3222PM1WDGTK
 
 [[kb-eeprom]]
 ==== 5.3.2 4KB EEPROM
@@ -811,9 +841,9 @@ It has a test point to allow the device to be programmed and otherwise
 to provide write protection when not grounded.
 
 [[gb-embedded-mmc]]
-==== 5.3.3 4GB Embedded MMC
+==== 5.3.3 16GB Embedded MMC
 
-A single 4GB embedded MMC (eMMC) device is on the board. The device
+A single 16GB embedded MMC (eMMC) device is on the board. The device
 connects to the MMC1 port of the processor, allowing for 8bit wide
 access. Default boot mode for the board will be MMC1 with an option to
 change it to MMC0, the SD card slot, for booting from the SD card as a
@@ -837,7 +867,7 @@ be used by the user to update the SW as needed.
 [[boot-modes]]
 ==== 5.3.5 Boot Modes
 
-As mentioned earlier, there are four boot modes:
+As mentioned earlier, there are two boot modes:
 
 * **eMMC Boot…**This is the default boot mode and will allow for the
 fastest boot time and will enable the board to boot out of the box using
@@ -847,10 +877,7 @@ an microSD card writer.
 be used to override what is on the eMMC device and can be used to
 program the eMMC when used in the manufacturing process or for field
 updates.
-* **Serial Boot…**This mode will use the serial port to allow
-downloading of the software direct. A separate USB to serial cable is
-required to use this port.
-* **USB Boot…**This mode supports booting over the USB port.
+
 
 _Software to support USB and serial boot modes is not provided by
 beagleboard.org._ _Please contact TI for support of this feature._
@@ -923,12 +950,11 @@ for standard keyboard and mouse interfacing.
 [[power-sources]]
 === 5.8 Power Sources
 
-The board can be powered from four different sources:
+The board can be powered from two different sources:
 
 * A USB port on a PC
-* A 5VDC 1A power supply plugged into the DC connector.
-* A power supply with a USB connector.
-* Expansion connectors
+* A 5VDC 3A power supply plugged into the DC connector.
+* A power supply with a USB C connec
 
 The USB cable is shipped with each board. This port is limited to 500mA
 by the Power Management IC. It is possible to change the settings in the
@@ -995,40 +1021,12 @@ In addition, there are two LEDs on the RJ45 to provide Ethernet status
 indication. One is yellow (100M Link up if on) and the other is green
 (Indicating traffic when flashing).
 
-[[cti-jtag-header]]
-=== 5.12 CTI JTAG Header
 
-A place for an optional 20 pin CTI JTAG header is provided on the board
-to facilitate the SW development and debugging of the board by using
-various JTAG emulators. This header is not supplied standard on the
-board. To use this, a connector will need to be soldered onto the board.
+[[DP-interface]]
+=== 5.13 DP Interface
 
-If you need the JTAG connector you can solder it on yourself. No other
-components are needed. The connector is made by Samtec and the part
-number is FTR-110-03-G-D-06. You can purchase it from
-http://www.digikey.com/[_www.digikey.com_.]
-
-[[hdmi-interface]]
-=== 5.13 HDMI Interface
-
-A single HDMI interface is connected to the 16 bit LCD interface on the
-processor. The 16b interface was used to preserve as many expansion pins
-as possible to allow for use by the user. The NXP TDA19988BHN is used to
-convert the LCD interface to HDMI and convert the audio as well. The
-signals are still connected to the expansion headers to enable the use
-of LCD expansion boards or access to other functions on the board as
-needed.
-
-The HDMI device does not support HDCP copy protection. Support is
-provided via EDID to allow the SW to identify the compatible
-resolutions. Currently the following resolutions are supported via the
-software:
-
-* 1280 x 1024
-* 1440 x 900
-* 1024 x 768
-* 1280 x 720
-
+A single uDP interface is connected to the 16 bit LCD interface on the
+processor. 
 [[cape-board-support]]
 === 5.14 Cape Board Support
 
