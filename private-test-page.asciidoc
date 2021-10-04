@@ -11,7 +11,6 @@
 
 image:media/image1.jpg[media/image1.jpg,title="media/image1.jpg",width=598,height=400,align="center"]
 
-[.text-center]Micron 512MB DDR3L
 *Revision 1*
 
 [.text-center]
@@ -517,7 +516,7 @@ in the idle loop.
 .. The board will have a mouse pointer appear on the screen as it
 enters the Linux boot step. You may have to move the physical mouse to
 get the mouse pointer to appear. The system can come up in the suspend
-mode with the HDMI port in a sleep mode.
+mode with the monitor in a sleep mode.
 .. After a minute or two a login screen will appear. You do not have to
 do anything at this point.
 .. After a minute or two the desktop will appear. It should be similar
@@ -623,12 +622,12 @@ function.
 * No three function USB cable
 ** _Cost reduction_
 * GPIO3_21 has a 24.576 MHZ clock on it.
-** This is required by the HDMI Framer for Audio purposes. We needed to
+** This is required by the display Framer for Audio purposes. We needed to
 run a clock into the processor to generate the correct clock frequency.
 The pin on the processor was already routed to the expansion header. In
 order not to remove this feature on the expansion header, it was left
 connected. In order to use the pin as a GPIO pin, you need to disable
-the clock. While this disables audio to the HDMI, the fact that you want
+the clock. While this disables audio to the display, the fact that you want
 to use this pin for something else, does the same thing.
 
 [[beaglebone-ai-64-features-and-specification]]
@@ -904,14 +903,14 @@ warm reset only and will not force a boot mode_ _change._
 
 The *TPS659411 and TPS659413* power management device is used along with a separate
 LDO to provide power to the system. The**TPS659411 and TPS659413** version provides
-for the proper voltages required for the DDR3L. This is the same device
+for the proper voltages required for the LPDDR4. This is the same device
 as used on the original BeagleBone with the exception of the power rail
 configuration settings which will be changed in the internal EEPROM to
 the *TPS659411 and TPS659413* to support the new voltages.
 
-DDR3L requires 1.5V instead of 1.8V on the DDR2 as is the case on the
+LPDDR4 requires 1.5V instead of 1.8V on the DDR2 as is the case on the
 original BeagleBone. The 1.8V regulator setting has been changed to 1.5V
-for the DDR3L. The LDO3 3.3V rail has been changed to 1.8V to support
+for the LPDDR4. The LDO3 3.3V rail has been changed to 1.8V to support
 those rails on the processor. LDO4 is still 3.3V for the 3.3V rails on
 the processor. An external *LDOTLV70233* provides the 3.3V rail for the
 rest of the board.
@@ -1242,7 +1241,7 @@ the board boot processes. Measurements were taken with the board in the
 following configuration:
 
 * DC powered and USB powered
-* HDMI monitor connected
+*  monitor connected
 * USB HUB
 * 4GB Thumbdrive
 * Ethernet connected @ 100M
@@ -1355,7 +1354,7 @@ after the *VDD_3V3A* rail.
 ===== 6.1.9.4 VDD_1V8 Rail
 
 The *VDD_1V8* rail can deliver up to 400mA and provides the power
-required for the 1.8V rails on the processor and the HDMI framer. This
+required for the 1.8V rails on the processor and the display framer. This
 rail is not accessible for use anywhere else on the board.
 
 ===== 6.1.9.5 VDD_CORE Rail
@@ -1375,9 +1374,9 @@ interface from the processor.
 
 ===== 6.1.9.7 VDDS_DDR Rail
 
-The *VDDS_DDR* rail defaults to**1.5V** to support the DDR3L rails and
+The *VDDS_DDR* rail defaults to**1.5V** to support the LPDDR4 rails and
 can deliver up to 1.2A. It is possible to adjust this voltage rail down
-to *1.35V* for lower power operation of the DDR3L device. Only DDR3L
+to *1.35V* for lower power operation of the LPDDR4 device. Only LPDDR4
 devices can support this voltage setting of 1.35V.
 
 ===== 6.1.9.8 Power Sequencing
@@ -1480,13 +1479,13 @@ wakeup interfaces to be active to respond to a wake up event.
 ===== 6.1.13.2 RTC Plus DDR
 
 In this mode all rails are turned off except the *VDD_RTC* and
-the**VDDS_DDR**, which powers the DDR3L memory. The processor will need
+the**VDDS_DDR**, which powers the LPDDR4 memory. The processor will need
 to turn off all the rails to enter this mode. The *VDD_RTC* staying on
 will keep the RTC active and provide for the wakeup interfaces to be
 active to respond to a wake up event.
 
-The *VDDS_DDR* rail to the DDR3L is provided by the 1.5V rail of
-the **TPS659411 and TPS659413** and with *VDDS_DDR* active, the DDR3L can be placed in
+The *VDDS_DDR* rail to the LPDDR4 is provided by the 1.5V rail of
+the **TPS659411 and TPS659413** and with *VDDS_DDR* active, the LPDDR4 can be placed in
 a self refresh mode by the processor prior to power down which allows
 the memory data to be saved.
 
@@ -1504,25 +1503,24 @@ control the voltage scaling function in the *TPS659411 and TPS659413*.
 === 6.2 TI J721E DRA829/TDA4VM/AM752x Processor
 
 The board is designed to use the TI J721E DRA829/TDA4VM/AM752x processor in the
-15 x 15 package. Earlier revisions of the board used the XM3359AZCZ100
-processor.
+15 x 15 package. 
 
 [[description]]
 ==== 6.2.1 Description
 
 <<figure-29>> is a high level block diagram of the processor. For more
 information on the processor, go to
-http://www.ti.com/product/am3358[_http://www.ti.com/product/am3358_.]
+https://www.ti.com/product/TDA4VM[_https://www.ti.com/product/TDA4VM_.]
 
 [[figure-29,Figure 29]]
-.Figure 29. Sitara AM3358BZCZ Block Diagram
+.Figure 29. Jacinto TDA4VMBZCZ Block Diagram
 image:media/image43.png[media/image43.png,title="media/image43.png",width=503,height=511,align="center"]
 
 
 [[high-level-features]]
 ==== 6.2.2 High Level Features
 
-<<table-5>> below shows a few of the high level features of the Sitara
+<<table-5>> below shows a few of the high level features of the Jacinto
 processor.
 
 [[table-5,Table 5]]
@@ -1568,14 +1566,14 @@ Temperature Range (C) |-40 to 90
 ==== 6.2.3 Documentation
 
 Full documentation for the processor can be found on the TI website at
-http://www.ti.com/product/am3358[_http://www.ti.com/product/am3358_] for
+https://www.ti.com/product/TDA4VM[_https://www.ti.com/product/TDA4VM_] for
 the current processor used on the board. Make sure that you always use
 the latest datasheets and Technical Reference Manuals (TRM).
 
 [[crystal-circuitry]]
 ==== 6.2.4 Crystal Circuitry
 
-<<figure-30>>is the crystal circuitry for the AM3358 processor.
+<<figure-30>>is the crystal circuitry for the TDA4VM processor.
 
 [[figure-30,Figure 30]]
 .Figure 30. Processor Crystals
@@ -1606,33 +1604,33 @@ image:media/image45.png[media/image45.png,title="media/image45.png",width=568,he
 
 This change is also in all revisions after A5D.
 
-DDR3L Memory
+LPDDR4 Memory
 
-The BeagleBone AI-64 uses a single MT41K256M16HA-125 512MB DDR3L device
+The BeagleBone AI-64 uses a single MT41K256M16HA-125 512MB LPDDR4 device
 from Micron that interfaces to the processor over 16 data lines, 16
 address lines, and 14 control lines. On rev C we added the Kingston
-*KE4CN2H5A-A58* device as a source for the DDR3L device**.**
+*KE4CN2H5A-A58* device as a source for the LPDDR4 device**.**
 
 The following sections provide more details on the design.
 
 [[memory-device]]
 ==== 6.2.6 Memory Device
 
-The design supports the standard DDR3 and DDR3L x16 devices and is built
-using the DDR3L. A single x16 device is used on the board and there is
+The design supports the standard DDR3 and LPDDR4 x16 devices and is built
+using the LPDDR4. A single x16 device is used on the board and there is
 no support for two x8 devices. The DDR3 devices work at 1.5V and the
-DDR3L devices can work down to
+LPDDR4 devices can work down to
 
-1.35V to achieve lower power. The DDR3L comes in a 96-BALL FBGA package
+1.35V to achieve lower power. The LPDDR4 comes in a 96-BALL FBGA package
 with 0.8 mil pitch. Other standard DDR3 devices can also be supported,
-but the DDR3L is the lower power device and was chosen for its ability
-to work at 1.5V or 1.35V. The standard frequency that the DDR3L is run
+but the LPDDR4 is the lower power device and was chosen for its ability
+to work at 1.5V or 1.35V. The standard frequency that the LPDDR4 is run
 at on the board is 400MHZ.
 
 [[ddr3l-memory-design]]
-==== 6.2.7 DDR3L Memory Design
+==== 6.2.7 LPDDR4 Memory Design
 
-<<figure-32>> is the schematic for the DDR3L memory device. Each of the
+<<figure-32>> is the schematic for the LPDDR4 memory device. Each of the
 groups of signals is described in the following lines.
 
 _Address Lines:_ Provide the row address for ACTIVATE commands, and the
@@ -1669,7 +1667,7 @@ are disabled during powerdown. Input buffers (excluding CKE and RESET#)
 are disabled during SELF REFRESH. CKE is referenced to VREFCA.
 
 [[figure-32,Figure 32]]
-.Figure 32. DDR3L Memory Design
+.Figure 32. LPDDR4 Memory Design
 image:media/image46.png[media/image46.png,title="media/image46.png",width=566,height=525,align="center"]
 
 _Chip Select Line:_ CS# enables (registered LOW) and disables
@@ -1685,7 +1683,7 @@ designed to match that of the DQ and DQS balls. DM is referenced to
 VREFDQ.
 
 _On-die Termination Line:_ ODT enables (registered HIGH) and disables
-(registered LOW) termination resistance internal to the DDR3L SDRAM.
+(registered LOW) termination resistance internal to the LPDDR4 SDRAM.
 When enabled in normal operation, ODT is only applied to each of the
 following balls: DQ[7:0], DQS, DQS#, and DM for the x8; DQ[3:0], DQS,
 DQS#, and DM for the x4. The ODT input is ignored if disabled via the
@@ -1694,7 +1692,7 @@ LOAD MODE command. ODT is referenced to VREFCA.
 [[power-rails-1]]
 ==== 6.2.8 Power Rails
 
-The *DDR3L* memory device and the DDR3 rails on the processor are
+The *LPDDR4* memory device and the DDR3 rails on the processor are
 supplied by the**TPS659411 and TPS659413**. Default voltage is 1.5V but can be scaled
 down to 1.35V if desired.
 
@@ -1702,12 +1700,12 @@ down to 1.35V if desired.
 ==== 6.2.9 VREF
 
 The *VREF* signal is generated from a voltage divider on the**VDDS_DDR**
-rail that powers the processor DDR rail and the DDR3L device itself.
+rail that powers the processor DDR rail and the LPDDR4 device itself.
 *Figure 33* below shows the configuration of this signal and the
-connection to the DDR3L memory device and the processor.
+connection to the LPDDR4 memory device and the processor.
 
 [[figure-33,Figure 33]]
-.Figure 33. DDR3L VREF Design*
+.Figure 33. LPDDR4 VREF Design*
 image:media/image47.jpg[media/image47.jpg,title="media/image47.jpg",width=376,height=269,align="center"]
 
 [[gb-emmc-memory]]
@@ -1948,7 +1946,7 @@ image:media/image53.png[media/image53.png,title="media/image53.png",width=448,he
 
 It is possible to override these setting via the expansion headers. But
 be careful not to add too much load such that it could interfere with
-the operation of the HDMI interface or LCD panels. If you choose to
+the operation of the display interface or LCD panels. If you choose to
 override these settings, it is strongly recommended that you gate these
 signals with the *SYS_RESETn* signal. This ensures that after coming out
 of reset these signals are removed from the expansion pins.
@@ -2070,11 +2068,11 @@ This will set the mode to be 111, which enables all modes and enables
 auto-negotiation.
 
 [[hdmi-interface-1]]
-=== 6.10 HDMI Interface
+=== 6.10 Display Port Interface
 
-The BeagleBone AI-64 has an onboard HDMI framer that converts the LCD
-signals and audio signals to drive a HDMI monitor. The design uses an
-NXP *TDA19988* HDMI Framer.
+The BeagleBone AI-64 has an onboard Display Port framer that converts the LCD
+signals and audio signals to drive a Display Port monitor. The design uses the on chip
+internal Display Port Framer.
 
 The following sections provide more detail into the design of this
 interface.
@@ -2089,7 +2087,7 @@ shown to work on at least one monitor. EDID is supported on the
 BeagleBone AI-64. Based on the EDID reading from the connected monitor,
 the highest compatible resolution is selected.
 
-.Table 9. HDMI Supported Monitor Resolutions
+.Table 9. HDMI Supported Monitor Adapter  Resolutions
 [cols="4,1",options="header",]
 |=======================
 |RESOLUTION |AUDIO
@@ -2118,120 +2116,39 @@ not something that can be fixed on the board via a hardware change or a
 software change.
 
 [[hdmi-framer]]
-==== 6.10.2 HDMI Framer
+==== 6.10.2 Display Port Framer
 
-The *TDA19988* is a High-Definition Multimedia Interface (HDMI) 1.4a
-transmitter. It is backward compatible with DVI 1.0 and can be connected
-to any DVI 1.0 or HDMI sink. The HDCP mode is not used in the design.
-The non-HDCP version of the device is used in the BeagleBone AI-64
-design.
-
-This device provides additional embedded features like CEC (Consumer
-Electronic Control). CEC is a single bidirectional bus that transmits
-CEC over the home appliance network connected through this bus. This
-eliminates the need of any additional device to handle this feature.
-While this feature is supported in this device, as of this point, the SW
-to support this feature has not been implemented and is not a feature
-that is considered critical. It can be switched to very low power
-Standby or Sleep modes to save power when HDMI is not used. *TDA19988*
-embeds I~2~C-bus master interface for DDC-bus communication to read
-EDID. This device can be controlled or configured via I~2~C-bus
-interface.
+insert processor  Display Port framer doc here
 
 [[hdmi-video-processor-interface]]
-==== 6.10.3 HDMI Video Processor Interface
+==== 6.10.3 Display Port Video Processor Interface
 
-The *Figure 44* shows the connections between the processor and the HDMI
-framer device. There are 16 bits of display data, 5-6-5 that is used to
-drive the framer. The reason for 16 bits is that allows for
-compatibility with display and LCD capes already available on the
-original BeagleBone. The unused bits on the**TDA19988** are tied low. In
-addition to the data signals are the VSYNC, HSYNC, DE, and PCLK signals
-that round out the video interface from the processor.
-
-[[figure-44,Figure 44]]
-.Figure 44. HDMI Framer Processor Interface
-image:media/image58.png[media/image58.png,title="media/image58.png",width=449,height=481,align="center"]
+insert processor  Display Port V-interface doc here
 
 [[hdmi-control-processor-interface]]
-==== 6.10.4 HDMI Control Processor Interface
+==== 6.10.4 Display Port Control Processor Interface
 
-In order to use the *TDA19988*, the processor needs to setup the device.
-This is done via the I2C interface between the processor and
-the **TDA19988**. There are two signals on the *TDA19988* that could be
-used to set the address of the *TDA19988*. In this design they are both
-tied low. The I2C interface supports both 400kHz and 100KhZ operation.
-*Table 10* shows the I2C address.
-
-[[table-10,Table 10]]
-.Table 10. TDA19988 I2C Address
-image:media/image59.png[media/image59.png,title="media/image59.png",width=572,height=72,align="center"]
+insert processor  Display Port C-interface doc here
 
 [[interrupt-signal]]
 ==== 6.10.5 Interrupt Signal
 
-There is a HDMI_INT signal that connects from the TDA19988 to the
-processor. This signal can be used to alert the processor in a state
-change on the HDMI interface.
+insert processor  Display Port interrupt doc here
 
 [[audio-interface]]
 ==== 6.10.6 Audio Interface
 
-There is an I2S audio interface between the processor and the
-*TDA19988*. Stereo audio can be transported over the HDMI interface to
-an audio equipped display. In order to create the required clock
-frequencies, and external 24.576MHz oscillator,*Y4*, is used. From this
-clock, the processor generates the required clock frequencies for the
-*TDA19988*.
-
-There are three signals used to pass data from the processor to the
-*TDA19988*. SCLK is the serial clock. SPI1_CS0 is the data pin to
-the  **TDA199888**. SPI1_D0 is the word sync pin. These signals are
-configured as I2S interfaces.
-
-Audio is limited to CEA supported resolutions. LCD panels only activate
-the audio in CEA modes. This is a function of the specification and is
-not something that can be fixed on the board via a hardware change or a
-software change.
-
-In order to create the correct clock frequencies, we had to add an
-external *24.576MHz* oscillator. Unfortunately this had to be input into
-the processor using the pin previously used for **GPIO3_21**. In order to
-keep GPIO3_21 functionality, we provided a way to disable the oscillator
-if the need was there to use the pin on the expansion header. *Figure
-45* shows the oscillator circuitry.
-
-[[figure-45,Figure 45]]
-Figure 45. 24.576MHZ Oscillator
-image:media/image60.png[media/image60.png,title="media/image60.png",width=575,height=169,align="center"]
+insert processor  Display Port audio doc here
 
 [[power-connections]]
 ==== 6.10.7 Power Connections
 
-<<figure-46>> shows the power connections to the **TDA19988** device. All
-voltage rails for the device are at 1.8V. A filter is provided to
-minimize any noise from the 1.8V rail getting back into the device.
-
-[[figure-46,Figure 46]]
-.Figure 46. HDMI Power Connections
-image:media/image64.png[media/image64.png,title="media/image64.png",width=550,height=315,align="center"]
-
-All of the interfaces between the processor and the *TDA19988* are 3.3V
-tolerant allowing for direct connection.
+guesing this doesn’t exist on this device
 
 [[hdmi-connector-interface]]
-==== 6.10.8 HDMI Connector Interface
+==== 6.10.8 uDP Connector Interface
 
-<<figure-47>> shows the design of the interface between the HDMI Framer
-and the connector.
-
-[[figure-47,Figure 47]]
-.Figure 47. Connector Interface Circuitry
-image:media/image65.png[media/image65.png,title="media/image65.png",width=521,height=430,align="center"]
-
-The connector for the HDMI interface is a microHDMI. It should be noted
-that this connector has a different pinout than the standard or mini
-HDMI connectors. D6 and D7 are ESD protection devices.
+insert processor  Micro Display Port connector  doc here
 
 [[usb-host]]
 === 6.11 USB Host
@@ -2269,7 +2186,7 @@ a .1 ohm resistor.
 [[pru-icss]]
 === 6.12 PRU-ICSS
 
-The PRU-ICSS module is located inside the AM3358 processor. Access to
+The PRU-ICSS module is located inside the TDA4VM processor. Access to
 these pins is provided by the expansion headers and is multiplexed with
 other functions on the board. Access is not provided to all of the
 available pins.
@@ -4807,7 +4724,7 @@ also store presets for use by SW.*
 *Table 18* is the locations in the EEPROM to set the I/O pin usage for
 the cape. It contains the value to be written to the Pad Control
 Registers. Details on this can be found in section**9.2.2** of the
-*AM3358 Technical Reference Manual*, The table is left blank as a
+*TDA4VM Technical Reference Manual*, The table is left blank as a
 convenience and can be printed out and used as a template for creating a
 custom setting for each cape. The 16 bit integers and all 16 bit fields
 are to be stored in Big Endian format.
@@ -5077,13 +4994,13 @@ reconfigure the boot mode, but only at reset. After the reset phase, the
 signals should not be driven to allow them to be used for the other
 functions found on those pins. You will need to override the resistor
 values in order to change the settings. The DC pull-up requirement
-should be based on the AM3358 Vih min voltage of 2 volts and AM3358
+should be based on the TDA4VM Vih min voltage of 2 volts and TDA4VM
 maximum input leakage current of 18uA. Also take into account any other
 current leakage paths on these signals which could be caused by your
 specific cape design.
 
-The DC pull-down requirement should be based on the AM3358 Vil max
-voltage of 0.8 volts and AM3358 maximum input leakage current of 18uA
+The DC pull-down requirement should be based on the TDA4VM Vil max
+voltage of 0.8 volts and TDA4VM maximum input leakage current of 18uA
 plus any other current leakage paths on these signals.
 
 [[expansion-connectors-1]]
