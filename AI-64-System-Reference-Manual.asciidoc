@@ -3,6 +3,1056 @@
 :xrefstyle: full
 :table-caption!: 
 :toc:
+= BeagleBone AI-64 System Reference Manual
+:xrefstyle: full
+:table-caption!: 
+:toc:
+:toclevels: 3
+:toc-placement!:
+:autofit-option: 
+:base_font_size_min: 0
+:table_cell_padding: 0
+
+image:media/image1.jpg[media/image1.jpg,title="media/image1.jpg",width=598,height=400,align="center"]
+
+[.text-center]Micron 512MB DDR3L
+*Revision 1*
+
+[.text-center]
+*Last PDF conversion: August 24, 2021*
+
+______________________________________________________________________________________________________________________________________________________
+*Maintaining editor: James Anderson * _jim_255@yahoo.com_
+
+____________________________________________________________________________________________________________________________________________________
+*Supply comments and errors via
+https://github.com/beagleboard/beaglebone-ai-64/issues*
+
+*All information in this document is subject to change without notice.*
+
+*For an up to date version of this document refer to:*
+Unknown...
+______________________________________________________________________________________________________________________________________________________
+
+== *BEAGLEBONE AI-64  DESIGN*
+
+These design materials referred to in this document are **NOT
+SUPPORTED** and *DO NOT* constitute a reference design. Only “community”
+support is allowed via resources at
+http://beagleboard.org/discuss[_BeagleBoard.org/discuss._]
+
+THERE IS NO WARRANTY FOR THE DESIGN MATERIALS, TO THE EXTENT PERMITTED
+BY APPLICABLE LAW. EXCEPT WHEN OTHERWISE STATED IN WRITING THE COPYRIGHT
+HOLDERS AND/OR OTHER PARTIES PROVIDE THE DESIGN MATERIALS “AS IS”
+WITHOUT WARRANTY OF ANY KIND, EITHER EXPRESSED OR IMPLIED, INCLUDING,
+BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND
+FITNESS FOR A PARTICULAR PURPOSE. THE ENTIRE RISK AS TO THE QUALITY AND
+ERFORMANCE OF THE DESIGN MATERIALS IS WITH YOU. SHOULD THE DESIGN
+MATERIALS PROVE DEFECTIVE, YOU ASSUME THE COST OF ALL NECESSARY
+SERVICING, REPAIR OR CORRECTION.
+
+This board was designed as an evaluation and development tool. It was
+not designed with any other application in mind. As such, the design
+materials that are provided which include schematic, BOM, and PCB files,
+may or may not be suitable for any other purposes. If used, the design
+material becomes your responsibility as to whether or not it meets your
+specific needs or your specific applications and may require changes to
+meet your requirements.
+
+== *BEAGLEBON AI-64 ADDITIONAL TERMS*
+
+BeagleBoard.org Foundation and logo-licensed manufacturers provide the
+enclosed BeagleBone under the following conditions:
+
+The user assumes all responsibility and liability for proper and safe
+handling of the goods. Further, the user indemnifies Supplier from all
+claims arising from the handling or use of the goods.
+
+Should the BeagleBone not meet the specifications indicated in the
+System Reference Manual, the BeagleBone may be returned within 90 days
+from the date of delivery to the distributor of purchase for a full
+refund. THE FOREGOING LIMITED WARRANTY IS THE EXCLUSIVE WARRANTY MADE BY
+SELLER TO BUYER AND IS IN LIEU OF ALL OTHER WARRANTIES, EXPRESSED,
+IMPLIED, OR STATUTORY, INCLUDING ANY WARRANTY OF MERCHANTABILITY OR
+FITNESS FOR ANY PARTICULAR PURPOSE. EXCEPT TO THE EXTENT OF THE
+INDEMNITY SET FORTH ABOVE, NEITHER PARTY SHALL BE LIABLE TO THE OTHER
+FOR ANY INDIRECT, SPECIAL, INCIDENTAL, OR CONSEQUENTIAL DAMAGES.
+
+Please read the System Reference Manual and, specifically, the Warnings
+and Restrictions notice in the Systems Reference Manual prior to
+handling the product. This notice contains important safety information
+about temperatures and voltages.
+
+No license is granted under any patent right or other intellectual
+property right of Supplier covering or relating to any machine, process,
+or combination in which such Supplier products or services might be or
+are used. The Supplier currently deals with a variety of customers for
+products, and therefore our arrangement with the user is not exclusive.
+The Supplier assume no liability for applications assistance, customer
+product design, software performance, or infringement of patents or
+services described herein.
+
+== *UNITED STATES FCC AND CANADA IC REGULATORY COMPLIANCE INFORMATION*
+
+*The BeagleBone is annotated to comply with Part 15 of the FCC Rules*.
+Operation is subject to the following two conditions: (1) This device
+may not cause harmful interference, and (2) this device must accept any
+interference received, including interference that may cause undesired
+operation. Changes or modifications not expressly approved by the party
+responsible for compliance could void the user’s authority to operate
+the equipment.
+
+This Class A or B digital apparatus complies with Canadian ICES-003.
+Changes or modifications not expressly approved by the party responsible
+for compliance could void the user’s authority to operate the equipment.
+Cet appareil numérique de la classe A ou B est conforme à la norme
+NMB-003 du Canada. Les changements ou les modifications pas expressément
+approuvés par la partie responsible de la conformité ont pu vider
+l’autorité de l'utilisateur pour actionner l'équipement.
+
+== *BEAGLEBONE WARNINGS, RESTRICTIONS AND DISCLAIMERS*
+
+_For Feasibility Evaluation Only, in Laboratory/Development
+Environments_. BeagleBone AI-64 is not a complete product. It is
+intended solely for use for preliminary feasibility evaluation in
+laboratory/development environments by technically qualified electronics
+experts who are familiar with the dangers and application risks
+associated with handling electrical mechanical components, systems and
+subsystems. It should not be used as all or part of a finished end
+product.
+
+*Your Sole Responsibility and Risk* you acknowledge, represent, and
+agree that:
+
+1.  You have unique knowledge concerning Federal, State and local
+regulatory requirements (including but not limited to Food and Drug
+Administration regulations, if applicable) which relate to your products
+and which relate to your use (and/or that of your employees, affiliates,
+contractors or designees) of the BeagleBone for evaluation, testing and
+other purposes.
+2.  You have full and exclusive responsibility to assure the safety and
+compliance of your products with all such laws and other applicable
+regulatory requirements, and also to assure the safety of any activities
+to be conducted by you and/or your employees, affiliates, contractors or
+designees, using the BeagleBone. Further, you are responsible to assure
+that any interfaces (electronic and/or mechanical) between the
+BeagleBone and any human body are designed with suitable isolation and
+means to safely limit accessible leakage currents to minimize the risk
+of electrical shock hazard.
+3.  Since the BeagleBone is not a completed product, it may not meet all
+applicable regulatory and safety compliance standards which may normally
+be associated with similar items. You assume full responsibility to
+determine and/or assure compliance with any such standards and related
+certifications as may be applicable. You will employ reasonable
+safeguards to ensure that your use of the BeagleBone will not result in
+any property damage, injury or death, even if the BeagleBone should fail
+to perform as described or expected.
+
+*Certain Instructions*. It is important to operate the BeagleBone AI-64
+within Supplier’s _recommended specifications and environmental
+considerations per the user guidelines._ _Exceeding the specified
+BeagleBone ratings (including but not limited to input and output_
+_voltage, current, power, and environmental ranges) may cause property
+damage, personal_ _injury or death. If there are questions concerning
+these ratings please contact the Supplier_ _representative prior to
+connecting interface electronics including input power and intended_
+_loads. Any loads applied outside of the specified output range may
+result in unintended_ _and/or inaccurate operation and/or possible
+permanent damage to the BeagleBone and/or_ _interface electronics.
+Please consult the System Reference Manual prior to connecting any_
+_load to the BeagleBone output. If there is uncertainty as to the load
+specification, please_ _contact the Supplier representative. During
+normal operation, some circuit components_ _may have case temperatures
+greater than 60 C as long as the input and output are_ _maintained at a
+normal ambient operating temperature. These components include but are_
+_not limited to linear regulators, switching transistors, pass
+transistors, and current sense_ _resistors which can be identified using
+the BeagleBone schematic located at the link in the_ _BeagleBone System
+Reference Manual. When placing measurement probes near these_ _devices
+during normal operation, please be aware that these devices may be very
+warm to_ _the touch. As with all electronic evaluation tools, only
+qualified personnel knowledgeable in_ _electronic measurement and
+diagnostics normally found in development environments_ _should use the
+BeagleBone._
+
+*Agreement to Defend, Indemnify and Hold Harmless*. You agree to defend,
+indemnify'' _and hold the Suppliers, its licensors and their
+representatives harmless from and against_ _any and all claims, damages,
+losses, expenses, costs and liabilities (collectively,_ _"Claims")
+arising out of or in connection with any use of the BeagleBone that is
+not in_ _accordance with the terms of the agreement. This obligation
+shall apply whether Claims_ _arise under law of tort or contract or any
+other legal theory, and even if the BeagleBone_ _fails to perform as
+described or expected._
+
+*Safety-Critical or Life-Critical Applications*. If you intend to
+evaluate the components for possible'' _use in safety critical
+applications (such as life support) where a failure of the Supplier’s
+product_ _would reasonably be expected to cause severe personal injury
+or death, such as devices which are_ _classified as FDA Class III or
+similar classification, then you must specifically notify Suppliers of_
+_such intent and enter into a separate Assurance and Indemnity
+Agreement._
+
+[.text-left]
+*Mailing Address*:
+
+BeagleBoard.org Foundation
+4467 Ascot Ct +
+Oakland Twp, MI 48306 U.S.A.
+
+*WARRANTY:* _The BeagleBone AI-64 Assembly as purchased is warranted
+against defects in materials and workmanship for a period of 90 days
+from purchase. This warranty does not cover any problems occurring as a
+result of improper use, modifications, exposure to water, excessive
+voltages, abuse, or accidents. All boards will be returned via standard
+mail if an issue is found. If no issue is found or express return is
+needed, the customer will pay all shipping costs_.
+
+Before returning the board, please visit
+
+_BeagleBoard.org/support_
+
+For up to date SW images and technical information refer to
+https://beagleboard.org/latest-images[_https://beagleboard.org/latest-images_]
+
+All support for this board is provided via community support at
+https://beagleboard.org/discuss[_beagleboard.org/discuss_]
+
+To return a defective board for repair, please request an RMA at
+https://beagleboard.org/support/rma[_beagleboard.org/support/rma_]
+
+*Please DO NOT return the board without approval from the RMA team
+first.*
+
+All boards received without RMA approval will not be worked on.
+
+toc::[]
+
+[[introduction]]
+== 1.0 Introduction
+
+This document is the *System Reference Manual* for the BeagleBone AI-64
+and covers its use and design. The board will primarily be referred to
+in the remainder of this document simply as the board, although it may
+also be referred to as the BeagleBone AI-64 as a reminder. There are
+also references to the original BeagleBone as well, and will be
+referenced as simply BeagleBone.
+
+This design is subject to change without notice as we will work to keep
+improving the design as the product matures based on feedback and
+experience. Software updates will be frequent and will be independent of
+the hardware revisions and as such not result in a change in the
+revision number.
+
+Make sure you check the support Wikis frequently for the most up to date
+information.
+
+https://github.com/beagleboard/beaglebone-ai-64/wiki
+
+https://elinux.org/Beagleboard:BeagleBone-ai-64 
+?????
+
+[[change-history]]
+== 2.0 Change History
+
+This section describes the change history of this document and board.
+Document changes are not always a result of a board change. A board
+change will always result in a document change.
+
+[[document-change-history]]
+=== 2.1 Document Change History
+
+[[table-1]]
+.Table 1. Change History
+[cols="1,7,2,1",options="header",]
+|=======================================================================
+|*Rev* |*Changes* |*Date* |*By*
+|A0 |Preliminary |September 2021|JA
+|A1 |Production release |December 2021 |JA
+|=======================================================================
+
+[[board-changes]]
+=== 2.2 Board Changes
+
+[[rev-A0]]
+==== 2.2.1 Rev A0
+
+* ADD
+* section detailing global team testing efforts and problems resoved or determined unresolvable with present hardware
+
+This is the initial prototype release of the board. We will be tracking
+changes from this point forward.
+
+[[connecting-up-your-beaglebone-ai-64]]
+== 3.0 Connecting Up Your BeagleBone AI-64
+
+This section provides instructions on how to hook up your board. This
+beagle requires  USB  C power.
+Recommend https://www.digikey.com/en/products/detail/raspberry-pi/RPI-USB-C-power-supply-White-US/10258760
+
+1.  Tethered to a PC and 
+2.  As a standalone development platform in a desktop PC configuration with a Display Port Monitor, power supply, keyboard, and mouse 
+
+[[whats-in-the-box]]
+=== 3.1 What’s In the Box
+
+In the box you will find three main items as shown in <<figure-1>>.
+
+* BeagleBone AI-64
+* A USB to USB Type C Cable
+
+* Instruction card with link to the support WIKI address.
+
+This is sufficient for the tethered scenario and creates an out of box
+experience where the board can be used immediately with no other
+equipment needed.
+
+[[figure-1,Figure 1]]
+.Figure 1. In The Box
+image:media/image7.jpg[media/image7.jpg,title="media/image7.jpg",width=574,height=399]
+
+[[main-connection-scenarios]]
+=== 3.2 Main Connection Scenarios
+
+This section will describe how to connect the board for use. This
+section is basically a slightly more detailed description of the Quick
+Start Guide that came in the box. There is also a Quick Start Guide
+document on the board that should also be referred to. The intent here
+is that someone looking to purchase the board will be able to read this
+section and get a good idea as to what the initial set up will be like.
+
+The board can be configured in several different ways, but we will
+discuss the two most common scenarios as described in the Quick Start
+Guide card that comes in the box.
+
+* Tethered to a PC via the USB cable
+** Board is accessed as a storage drive 
+** Or a RNDIS Ethernet connection.
+* Standalone desktop 
+** Display
+** Keyboard and mouse
+** External 5V power supply
+
+Each of these configurations is discussed in general terms in the
+following sections.
+
+For an up-to-date list of confirmed working accessories please go to
+http://elinux.org/BeagleBone_Black_Accessories[_http://elinux.org/BeagleBone_Black_Accessories_]
+
+[[tethered-to-a-pc]]
+=== 3.3 Tethered To A PC
+
+In this configuration, the board is powered by the PC via the provided
+USB cable--no other cables are required. The board is accessed either as
+a USB storage drive or via the browser on the PC. You need to use either
+Firefox or Chrome on the PC, IEx will not work properly. <<figure-2>>
+shows this configuration.
+
+[[figure-2,Figure 2]]
+.Figure 2. Tethered Configuration
+image:media/image8.jpg[media/image8.jpg,title="media/image8.jpg",width=632,height=166,align="center"]
+
+All the power for the board is provided by the PC via the USB cable. In
+some instances, the PC may not be able to supply sufficient power for
+the board. In that case, an external 5VDC power supply can be used, but
+this should rarely be necessary.
+
+[[connect-the-cable-to-the-board]]
+==== 3.3.1 Connect the Cable to the Board
+
+1. Connect the small connector on the USB cable to the board as shown
+in <<figure-3>>. The connector is on the bottom side of the board.
++
+[[figure-3,Figure 3]]
+.Figure 3. USB Connection to the Board
+image:media/image9.jpg[media/image9.jpg,title="media/image9.jpg",width=451,height=206,float="right"]
+2.  Connect the large connector of the USB cable to your PC or laptop
+USB port.
+3.  The board will power on and the power LED will be on as shown in
+<<figure-4>> below.
++
+[[figure-4,Figure 4]]
+.Figure 4. Board Power LED
+image:media/image10.jpg[media/image10.jpg,title="media/image10.jpg",width=401,height=267,float="right"]
+4. When the board starts to the booting process started by the process
+of applying power, the LEDs will come on in sequence as shown in <<figure-5>>
+below. It will take a few seconds for the status LEDs to come on, so
+be patient. The LEDs will be flashing in an erratic manner as it begins
+to boot the Linux kernel.
++
+[[figure-5,Figure 5]]
+.Figure 5. Board Boot Status
+image:media/image11.jpg[media/image11.jpg,title="media/image11.jpg",width=541,height=254,float="right"]
+
+[[accessing-the-board-as-a-storage-drive]]
+==== 3.3.2 Accessing the Board as a Storage Drive
+
+The board will appear around a USB Storage drive on your PC after the
+kernel has booted, which will take a round 10 seconds. The kernel on the
+board needs to boot before the port gets enumerated. Once the board
+appears as a storage drive, do the following:
+
+1.  Open the USB Drive folder.
+2.  Click on the file named *start.htm*
+3.  The file will be opened by your browser on the PC and you should get
+a display showing the Quick Start Guide.
+4.  Your board is now operational! Follow the instructions on your PC
+screen.
+
+[[standalone-wdisplay-and-keyboardmouse]]
+=== 3.4 Standalone w/Display and Keyboard/Mouse
+
+In this configuration, the board works more like a PC, totally free from
+any connection to a PC as shown in <<figure-6>>. It allows you to create
+your code to make the board do whatever you need it to do. It will
+however require certain common PC accessories. These accessories and
+instructions are described in the following section.
+
+[[figure-6,Figure 6]]
+.Figure 6. Desktop Configuration
+image:media/image12.jpg[media/image12.jpg,title="media/image12.jpg",width=356,height=409]
+
+Optionally an Ethernet cable can also be used for network access.
+
+[[required-accessories]]
+==== 3.4.1 Required Accessories
+
+In order to use the board in this configuration, you will need the
+following accessories:
+
+* (1) 5VDC 3A power supply
+* (1) Display Port monitor  (or a recommended uDP to HDMI or VGA adapter.
+* (1) uDP to DP cable.
+* (1) USB wireless keyboard and mouse combo.
+* (1) USB HUB (OPTIONAL). The board has only one USB host port, so you
+may need to use a USB Hub if your keyboard and mouse requires two ports.
+
+For an up-to-date list of confirmed working accessories please go to
+(insert web links here)
+
+[[connecting-up-the-board]]
+==== 3.4.2 Connecting Up the Board
+
+1. Connect the monitor
++
+[[figure-7,Figure 7]]
+.Figure 7. Connect microDP Cable to the Monitor
+image:media/image13.jpg[media/image13.jpg,title="media/image13.jpg",width=260,height=95,align="center"]
+2.  If you have an HDMI or VGA monitor connect your adaptor as shown in. <<figure-8>> below
+from two perspectives. 
+
++
+[[figure-8,Figure 8]]
+.Figure 8. microDP to HDMI Adapter
+(insert pictures.)
+image:media/image14.jpg[media/image14.jpg,title="media/image14.jpg",width=243,height=140,align="center"]
+3.  If you have a single wireless keyboard and mouse combination such as
+seen in <<figure-9>> below, you need to plug the receiver in the USB host
+port of the board as shown in <<figure-10>>.
++
+[[figure-9,Figure 9]]
+.Figure 9. Wireless Keyboard and Mouse Combo
+image:media/image16.jpg[media/image16.jpg,title="media/image16.jpg",width=237,height=108,align="center"]
++
+[[figure-10,Figure 10]]
+.Figure 10. Connect Keyboard and Mouse Receiver to the Board
+image:media/image17.jpg[media/image17.jpg,title="media/image17.jpg",width=279,height=222,align="center"]
++
+If you have a wired USB keyboard requiring two USB ports, you will need
+a HUB similar to the ones shown in <<figure-11>>. You may want to have
+more than one port for other devices. Note that the board can only
+supply up to 500mA, so if you plan to load it down, it will need to be
+externally powered.
++
+[[figure-11,Figure 11]]
+.Figure 11. Keyboard and Mouse Hubs
+image:media/image18.jpg[media/image18.jpg,title="media/image18.jpg",width=509,height=152,align="center"]
+4. Connect the Ethernet Cable
++
+If you decide you want to connect to your local area network, an
+Ethernet cable can be used. Connect the Ethernet Cable to the Ethernet
+port as shown in <<figure-12>>. Any standard 100M Ethernet cable should
+work.
++
+[[figure-12,Figure 12]]
+.Figure 12. Ethernet Cable Connection
+image:media/image24.jpg[media/image24.jpg,title="media/image24.jpg",width=433,height=264,align="center"]
+5. The final step is to plug in the DC power supply to the DC power jack as
+shown in <<figure-13>> below.
++
+[[figure-13,Figure 13]]
+.Figure 13. External DC Power
+image:media/image25.jpg[media/image25.jpg,title="media/image25.jpg",width=618,height=298,align="center"]
+6. The cable needed to connect to your display is a microHDMI to HDMI.
+Connect the microHDMI connector end to the board at this time. The
+connector is on the bottom side of the board as shown in <<figure-14>>
+below.
++
+[[figure-14,Figure 14]]
+.Figure 14. Connect microDP Cable to the Board
+image:media/image26.jpg[media/image26.jpg,title="media/image26.jpg",width=540,height=227,align="center"]
++
+The connector is fairly robust, but we suggest that you not use the
+cable as a leash for your Beagle. Take proper care not to put too much
+stress on the connector or cable.
+7. Booting the Board
++
+As soon as the power is applied to the board, it will start the booting
+up process. When the board starts to boot the LEDs will come on in
+sequence as shown in <<figure-15>> below. It will take a few seconds for
+the status LEDs to come on, so be patient. The LEDs will be flashing in
+an erratic manner as it boots the Linux kernel.
++
+[[figure-15,Figure 15]]
+.Figure 15. Board Boot Status
+image:media/image11.jpg[media/image11.jpg,title="media/image11.jpg",width=541,height=254,align="center"]
++
+While the four user LEDS can be over written and used as desired, they
+do have specific meanings in the image that is shipped with the board
+once the Linux kernel has booted.
++
+* *USER0* is the heartbeat indicator from the Linux kernel.
+* *USER1* turns on when the microSD card is being accessed
+* *USER2* is an activity indicator. It turns on when the kernel is not
+in the idle loop.
+* *USER3* turns on when the onboard eMMC is being accessed.
+8. A Booted System
+.. The board will have a mouse pointer appear on the screen as it
+enters the Linux boot step. You may have to move the physical mouse to
+get the mouse pointer to appear. The system can come up in the suspend
+mode with the HDMI port in a sleep mode.
+.. After a minute or two a login screen will appear. You do not have to
+do anything at this point.
+.. After a minute or two the desktop will appear. It should be similar
+to the one shown in <<figure-16>>. HOWEVER, it will change from one
+release to the next, so do not expect your system to look exactly like
+the one in the figure, but it will be very similar.
+.. And at this point you are ready to go! <<figure-16>> shows the desktop
+after booting.
++
+[[figure-16,Figure 16]]
+.Figure 16. Desktop Screen
+image:media/image27.jpg[media/image27.jpg,title="media/image27.jpg",width=513,height=288,align="center"]
+9. Powering Down
+.. Press the power button momentarily.
+.. The system will power down automatically. 
+.. Remove the power jack.
+
+[[beaglebone-ai-64-overview]]
+== 4.0 BeagleBone AI-64 Overview
+
+The BeagleBone AI-64 is the latest addition to the BeagleBoard.org
+family and like its predecessors, is designed to address the Open Source
+Community, early adopters, and anyone interested in a low cost ARM
+Cortex-A8 based processor.
+
+It has been equipped with a minimum set of features to allow the user to
+experience the power of the processor and is not intended as a full
+development platform as many of the features and interfaces supplied by
+the processor are not accessible from the BeagleBone AI-64 via onboard
+support of some interfaces. It is not a complete product designed to do
+any particular function. It is a foundation for experimentation and
+learning how to program the processor and to access the peripherals by
+the creation of your own software and hardware.
+
+It also offers access to many of the interfaces and allows for the use
+of add-on boards called capes, to add many different combinations of
+features. A user may also develop their own board or add their own
+circuitry.
+
+BeagleBone AI-64 is manufactured and warranted by partners listed at
+https://beagleboard.org/logo for the benefit of the community and its
+supporters.
+
+Jason Kridner of Texas Instruments handles the community promotions and
+is the spokesman for BeagleBoard.org.
+
+The board is designed by Gerald Coley of EmProDesign, a charter member
+of the BeagleBoard.org community.
+
+The PCB layout up through PCB revision B was done by Circuitco and
+Circuitco is the sole funder of its development and transition to
+production. Later PCB revisions have been made by Embest, a subsidiary
+of Avent.
+
+The Software is written and supported by the thousands of community
+members, including Jason Kridner, employee of Texas Instruments, and
+Robert Nelson, employee of DigiKey.
+
+[[beaglebone-compatibility]]
+=== 4.1 BeagleBone Compatibility
+
+The board is intended to be compatible with the original BeagleBone as
+much as possible. There are several areas where there are differences
+between the two designs. These differences are listed below, along with
+the reasons for the differences.
+
+* J721E DRA829/TDA4VM/AM752x, 2GHZ, 64 Bit, processor.
+** Sorry, we just had to make it WAY faster.
+* 4GB LPDDR4
+** _Cost reduction ???_
+** Performance boost!!!
+** Memory size increase
+** Lower power
+* Debug TTL serial.
+** _Cost reduction_
+** Can be added by buying a TTL to USB Cable that is widely available
+** Single largest cost reduction action taken
+* EEPROM Reduced from 4KB to 1KB
+** _Cost Reduction_
+* Onboard Managed NAND (eMMC)
+** 16GB
+** _Cost reduction_
+** Performance boost x8 vs. x4 bits
+** Performance boost due to deterministic properties vs. microSD card
+* GPMC bus may not be accessible from the expansion headers in some
+cases
+** Result of eMMC on the main board
+** Signals are still routed to the expansion connector
+** If eMMC is not used, signals can be used via expansion if eMMC is
+held in reset
+* There may be 10 less GPIO pins available
+** Result of eMMC
+** If eMMC is not used, could still be used
+* The power expansion header, for battery and back-light, has been
+removed
+** __Cost reduction,__space reduction
+** Four pins were added to provide access to the battery charger
+function.
+* Display Port interface onboard
+** Feature addition
+** Audio and video capable
+** Micro DP
+* No three function USB cable
+** _Cost reduction_
+* GPIO3_21 has a 24.576 MHZ clock on it.
+** This is required by the HDMI Framer for Audio purposes. We needed to
+run a clock into the processor to generate the correct clock frequency.
+The pin on the processor was already routed to the expansion header. In
+order not to remove this feature on the expansion header, it was left
+connected. In order to use the pin as a GPIO pin, you need to disable
+the clock. While this disables audio to the HDMI, the fact that you want
+to use this pin for something else, does the same thing.
+
+[[beaglebone-ai-64-features-and-specification]]
+=== 4.2 BeagleBone AI-64 Features and Specification
+
+This section covers the specifications and features of the board and
+provides a high level description of the major components and interfaces
+that make up the board.
+
+<<table-2>> provides a list of the features.
+
+[[table-2,Table 2]]
+.Table 2. BeagleBone AI-64 Features
+[cols="1h,3",options="header",]
+|=======================================================================
+| |*Feature*
+|*Processor* | TI J721E DRA829/TDA4VM/AM752x  2GHz, 4000 MIPS
+
+I’m not going to list all specifications of this monster SoC, and we’ll do with J721E highlights instead:
+
+CPU
+Dual Cortex-A72 up to 2.0 GHz in a single cluster
+Up to three clusters of lockstep capable dual Cortex-R5F MCUs @ 1.0 GHz
+AI Accelerator / DSP
+Deep-learning Matrix Multiply Accelerator (MMA) @ up to 1.0 GHz (8 TOPS for 8-bit inference)
+C7x floating-point Vector DSP @ up to 1.0 GHz (80 GFLOPS)
+Up to two TMS320C66x floating-point DSPs @ up to 1.35 GHz (40 GFLOPS)
+Multimedia
+GPU – Imagination PowerVR Rogue 8XE GE8430 GPU
+Vision Processing Accelerator (VPAC) with image signal processor
+Depth and Motion Processing Accelerator (DMPAC)
+1x dual-core multi-standard HD Video Decoder
+1x dual-core multi-standard HD Video Encoder
+Memory I/F –
+Storage I/F – 1x Octal SPI (OSPI), GPMC for 8-/16-bit parallel NOR or NAND flash, 3x MMC/SD controllers, 1x UFS interface
+Two Navigator Subsystems (NAVSS) for data movement and control
+System MMU (SMMU) Version 3.0 and advanced virtualization capabilities.
+Peripherals
+Display – 1x eDP/DP, 1x MIPI DSI, and up to 2x DPI interfaces.
+Camera –  2x 4-lane MIPI CSI 2.0 Rx (camera receiver), 1x 4-lane MIPI CSI 2.0 Tx (camera transmitter)
+Audio – 12x MCASP (Multichannel Audio Serial Port)  supporting up to 16 channels
+Networking
+Up to 2x Gigabit Industrial Communication Subsystems (ICSSG), each with dual PRUs and dual RTUs
+Integrated Ethernet switch supporting up to a total of 8 external ports in addition to legacy Ethernet switch of up to 2 ports.
+Up to 4 PCIe GEN3 controllers
+2x USB 3.0 Dual-role device subsystems
+16 MCANs, 12 McASP, eMMC and SD, UFS, OSPI/HyperBus memory controller, QSPI,
+3x I3C, 12x I2C, 11x master/slave MCSPI, 12x UART, 10x GPIO modules
+Security
+2x hardware accelerator blocks containing AES/DES/SHA/MD5 called SA2UL management
+Secure Boot Management
+Public Key Accelerator (PKA) for large vector math operation
+Trusted Execution Environment (TEE)
+Secure storage support
+On-the-fly encryption and authentication support for OSPI interface
+Manufacturing Process – 16-nm FinFET technology
+Package – 24 x 24 mm, 0.8-mm pitch, 827-pin FCBGA (ALF), enables IPC class 3 PCB routing
+The device is partitioned into three functional domains, each containing specific processing cores and peripherals:
+Wake-up (WKUP) domain
+Microcontroller (MCU) domain with one of the dual Cortex-R5 cluster
+MAIN domain
+
+
+
+|*Graphics Engine* |SGX530 3D, 20M Polygons/S
+See Processor data sheet at https://www.ti.com/lit/gpn/dra829v
+
+|*SDRAM Memory* |4GB LPDDR4 1000MHZ
+
+|*Onboard Flash* |16GB, 8bit Embedded MMC
+
+|*PMIC* |TPS659411 and TPS659413 PMICs regulator and one additional LDO.
+
+|*Debug Support* | 3 pin Serial Header
+
+|*Power Source* | USB C or DC Jack
+
+|*PCB* | This beagle is not the standard 3.4” x 2.1”, It’s grown in size to 4” x 3.1”
+
+|*Indicators* |1-Power, 2-Ethernet, 4-User Controllable LEDs
+
+|*HS USB 2.0 Client Port* |Access to USB0, Client mode via USB-C
+
+|*HS USB 2.0 Host Port* |Access to USB1 & USB2, Type A Socket, 500mA LS/FS/HS
+
+|*Serial Port* |UART0 access via 3 pin 3.3V TTL micro Header. micro Header is
+populated cable was supplied
+
+|*Ethernet* |10/100, RJ45
+
+|*SD/MMC Connector* |microSD , 3.3V
+
+|*User Input* |Reset Button +
+Boot Button +
+Power Button
+
+|*Video Out* | uDP ,Unknown supported resolutions.
+
+|*Audio* |Via uDP Interface, Stereo
+
+|*Expansion Connectors* |Power 5V, 3.3V , VDD_ADC(1.8V) +
+3.3V I/O on all signals +
+McASP0, SPI1, I2C, GPIO(69 max), LCD, GPMC, MMC1, MMC2, 7 +
+AIN _(1.8V MAX)_, 4 Timers, 4 Serial Ports, CAN0, +
+EHRPWM(0,2),XDMA Interrupt, Power button, Expansion Board ID (Up to 4
+can be stacked)
+
+|*Weight* | )
+
+|*Power* |Refer to <<section-6-1-7>>
+|=======================================================================
+
+[[board-component-locations]]
+=== 4.3 Board Component Locations
+
+This section describes the key components on the board. It provides
+information on their location and function. Familiarize yourself with
+the various components on the board.
+
+[[connectors-leds-and-switches]]
+==== 4.3.1 Connectors, LEDs, and Switches
+
+<<figure-17>> below shows the locations of the connectors, LEDs, and
+switches on the PCB layout of the board.
+
+[[figure-17,Figure 17]]
+.Figure 17. Connectors, LEDs and Switches
+image:media/image28.jpg[media/image28.jpg,title="media/image28.jpg",width=509,height=340]
+
+* *DC Power* is the main DC input that accepts 5V power.
+* *Power Button* alerts the processor to initiate the power down
+sequence and is used to power down the board.
+* *10/100 Ethernet* is the connection to the LAN.
+* *Serial Debug* is the serial debug port.
+* *USB Client* is a USB-C connection to a PC that can also power the
+board.
+* *BOOT switch* can be used to force a boot from the microSD card if the
+power is cycled on the board, removing power and reapplying the power to
+the board..
+* There are four blue **LED**S that can be used by the user.
+* *Reset Button* allows the user to reset the processor.
+* *microSD* slot is where a microSD card can be installed.
+* *microDP* connector is where the display is connected to.
+* *USB Host* can be connected different USB interfaces such as Wi-Fi,
+BT, Keyboard, etc.
+
+[[key-components]]
+==== 4.3.2 Key Components
+
+<<figure-18>> below shows the locations of the key components on the PCB
+layout of the board.
+
+[[figure-18,Figure 18]]
+.Figure 18. Key Components
+image:media/image29.jpg[media/image29.jpg,title="media/image29.jpg",width=575,height=417]
+
+* *TI J721E DRA829/TDA4VM/AM752x* is the processor for the board.
+* *4GB LPDDR4L is the Dual Data Rate RAM memory.
+* *SMSC Ethernet PHY* is the physical interface to the network.
+* *Micron eMMC* is an onboard MMC chip that holds up to 16GB of data.
+* *uDP* Framer provides control for a DP HDMI or DVI-D display with an
+adapter.
+
+[[beaglebone-ai-64-high-level-specification]]
+== 5.0 BeagleBone AI-64 High Level Specification
+
+This section provides the high level specification of the BeagleBone
+AI-64.
+
+[[block-diagram]]
+=== 5.1 Block Diagram
+
+<<figure-19>> below is the high level block diagram of the BeagleBone
+AI-64.
+
+[[figure-19,Figure 19]]
+.Figure 19. BeagleBone AI-64 Key Components
+image:media/image30.jpg[media/image30.jpg,title="media/image30.jpg",width=512,height=454,align="center"]
+
+[[processor]]
+=== 5.2 Processor
+
+The revision A and later boards have moved to the TI J721E DRA829/TDA4VM/AM752x
+device.
+
+[[memory]]
+=== 5.3 Memory
+
+Described in the following sections are the three memory devices found
+on the board.
+
+[[mb-ddr4l]]
+==== 5.3.1 4GB LPDDR4
+
+A single 512Gb x16 LPDDR4 4Gb memory device is used. The memory
+used is is:
+
+* Q3222PM1WDGTK
+
+[[kb-eeprom]]
+==== 5.3.2 4KB EEPROM
+
+A single 4KB EEPROM is provided on I2C0 that holds the board
+information. This information includes board name, serial number, and
+revision information. This is the not the same as the one used on the
+original BeagleBone. The device was changed for cost reduction reasons.
+It has a test point to allow the device to be programmed and otherwise
+to provide write protection when not grounded.
+
+[[gb-embedded-mmc]]
+==== 5.3.3 16GB Embedded MMC
+
+A single 16GB embedded MMC (eMMC) device is on the board. The device
+connects to the MMC1 port of the processor, allowing for 8bit wide
+access. Default boot mode for the board will be MMC1 with an option to
+change it to MMC0, the SD card slot, for booting from the SD card as a
+result of removing and reapplying the power to the board. Simply
+pressing the reset button will not change the boot mode. MMC0 cannot be
+used in 8Bit mode because the lower data pins are located on the pins
+used by the Ethernet port. This does not interfere with SD card
+operation but it does make it unsuitable for use as an eMMC port if the
+8 bit feature is needed.
+
+[[microsd-connector]]
+==== 5.3.4 MicroSD Connector
+
+The board is equipped with a single microSD connector to act as the
+secondary boot source for the board and, if selected as such, can be the
+primary boot source. The connector will support larger capacity microSD
+cards. The microSD card is not provided with the board. Booting from
+MMC0 will be used to flash the eMMC in the production environment or can
+be used by the user to update the SW as needed.
+
+[[boot-modes]]
+==== 5.3.5 Boot Modes
+
+As mentioned earlier, there are two boot modes:
+
+* **eMMC Boot…**This is the default boot mode and will allow for the
+fastest boot time and will enable the board to boot out of the box using
+the pre-flashed OS image without having to purchase an microSD card or
+an microSD card writer.
+* **SD Boot…**This mode will boot from the microSD slot. This mode can
+be used to override what is on the eMMC device and can be used to
+program the eMMC when used in the manufacturing process or for field
+updates.
+
+
+_Software to support USB and serial boot modes is not provided by
+beagleboard.org._ _Please contact TI for support of this feature._
+
+A switch is provided to allow switching between the modes.
+
+* Holding the boot switch down during a removal and reapplication of
+power without a microSD card inserted will force the boot source to be
+the USB port and if nothing is detected on the USB client port, it will
+go to the serial port for download.
+* Without holding the switch, the board will boot try to boot from the
+eMMC. If it is empty, then it will try booting from the microSD slot,
+followed by the serial port, and then the USB port.
+* If you hold the boot switch down during the removal and reapplication
+of power to the board, and you have a microSD card inserted with a
+bootable image, the board will boot from the microSD card.
+
+_NOTE: Pressing the RESET button on the board will NOT result in a
+change of the_ _boot mode. You MUST remove power and reapply power to
+change the boot mode._ _The boot pins are sampled during power on reset
+from the PMIC to the processor._ _The reset button on the board is a
+warm reset only and will not force a boot mode_ _change._
+
+[[power-management]]
+=== 5.4 Power Management
+
+The *TPS659411 and TPS659413* power management device is used along with a separate
+LDO to provide power to the system. The**TPS659411 and TPS659413** version provides
+for the proper voltages required for the DDR3L. This is the same device
+as used on the original BeagleBone with the exception of the power rail
+configuration settings which will be changed in the internal EEPROM to
+the *TPS659411 and TPS659413* to support the new voltages.
+
+DDR3L requires 1.5V instead of 1.8V on the DDR2 as is the case on the
+original BeagleBone. The 1.8V regulator setting has been changed to 1.5V
+for the DDR3L. The LDO3 3.3V rail has been changed to 1.8V to support
+those rails on the processor. LDO4 is still 3.3V for the 3.3V rails on
+the processor. An external *LDOTLV70233* provides the 3.3V rail for the
+rest of the board.
+
+[[pc-usb-interface]]
+=== 5.5 PC USB Interface
+
+The board has a miniUSB connector that connects the USB0 port to the
+processor. This is the same connector as used on the original
+BeagleBone.
+
+[[serial-debug-port]]
+=== 5.6 Serial Debug Port
+
+Serial debug is provided via UART0 on the processor via a single 1x6 pin
+header. In order to use the interface a USB to TTL adapter will be
+required. The header is compatible with the one provided by FTDI and can
+be purchased for about $$12 to $$20 from various sources. Signals
+supported are TX and RX. None of the handshake signals are supported.
+
+[[usb1-host-port]]
+=== 5.7 USB1 Host Port
+
+On the board is a single USB Type A female connector with full LS/FS/HS
+Host support that connects to USB1 on the processor. The port can
+provide power on/off control and up to 500mA of current at 5V. Under USB
+power, the board will not be able to supply the full 500mA, but should
+be sufficient to supply enough current for a lower power USB device
+supplying power between 50 to 100mA.
+
+You can use a wireless keyboard/mouse configuration or you can add a HUB
+for standard keyboard and mouse interfacing.
+
+[[power-sources]]
+=== 5.8 Power Sources
+
+The board can be powered from two different sources:
+
+* A USB port on a PC
+* A 5VDC 3A power supply plugged into the DC connector.
+* A power supply with a USB C connec
+
+The USB cable is shipped with each board. This port is limited to 500mA
+by the Power Management IC. It is possible to change the settings in the
+*TPS659411 and TPS659413* to increase this current, but only after the initial boot.
+And, at that point the PC most likely will complain, but you can also
+use a dual connector USB cable to the PC to get to 1A.
+
+The power supply is not provided with the board but can be easily
+obtained from numerous sources. A 1A supply is sufficient to power the
+board, but if there is a cape plugged into the board or you have a power
+hungry device or hub plugged into the host port, then more current may
+needed from the DC supply.
+
+Power routed to the board via the expansion header could be provided
+from power derived on a cape. The DC supply should be well regulated and
+5V +/-.25V.
+
+[[reset-button]]
+=== 5.9 Reset Button
+
+When pressed and released, causes a reset of the board. The reset button
+used on the BeagleBone AI-64 is a little larger than the one used on the
+original BeagleBone. It has also been moved out to the edge of the board
+so that it is more accessible.
+
+[[power-button]]
+=== 5.10 Power Button
+
+A power button is provided near the reset button close to the Ethernet
+connector. This button takes advantage of the input to the PMIC for
+power down features. While a lot of capes have a button, it was decided
+to add this feature to the board to ensure everyone had access to some
+new features. These features include:
+
+* Interrupt is sent to the processor to facilitate an orderly shutdown
+to save files and to un-mount drives.
+* Provides ability to let processor put board into a sleep mode to save
+power.
+* Can alert processor to wake up from sleep mode and restore state
+before sleep was entered.
+
+If you hold the button down longer than 8 seconds, the board will power
+off if you release the button when the power LED turns off. If you
+continue to hold it, the board will power back up completing a power
+cycle.
+
+_We recommend that you use this method to power down the board. It will
+also help prevent contamination of the SD card or the eMMC._
+
+If you do not remove the power jack, you can press the button again and
+the board will power up.
+
+[[indicators]]
+=== 5.11 Indicators
+
+There are a total of five blue LEDs on the board.
+
+* One blue power LED indicates that power is applied and the power
+management IC is up. If this LED flashes when applying power, it means
+that an excess current flow was detected and the PMIC has shut down.
+* Four blue LEDs that can be controlled via the SW by setting GPIO pins.
+
+In addition, there are two LEDs on the RJ45 to provide Ethernet status
+indication. One is yellow (100M Link up if on) and the other is green
+(Indicating traffic when flashing).
+
+
+[[DP-interface]]
+=== 5.13 DP Interface
+
+A single uDP interface is connected to the 16 bit LCD interface on the
+processor. 
+[[cape-board-support]]
+=== 5.14 Cape Board Support
+
+The BeagleBone AI-64 has the ability to accept up to four expansion
+boards or capes that can be stacked onto the expansion headers. The word
+cape comes from the shape of the board as it is fitted around the
+Ethernet connector on the main board. This notch acts as a key to ensure
+proper orientation of the cape.
+
+The majority of capes designed for the original BeagleBone will work on
+the BeagleBone AI-64. The two main expansion headers will be populated
+on the board. There are a few exceptions where certain capabilities may
+not be present or are limited to the BeagleBone AI-64. These include:
+
+* GPMC bus may NOT be available due to the use of those signals by the
+eMMC. If the eMMC is used for booting only and the file system is on the
+microSD card, then these signals could be used.
+* Another option is to use the microSD or serial boot modes and not use
+the eMMC.
+* The power expansion header is not on the BeagleBone AI-64 so those
+functions are not supported.
+
+For more information on cape support refer to <<section-9>>.
+
 :toclevels: 3
 :toc-placement!:
 :autofit-option: 
