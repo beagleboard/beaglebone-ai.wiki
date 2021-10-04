@@ -611,7 +611,7 @@ held in reset
 * There may be 10 less GPIO pins available
 ** Result of eMMC
 ** If eMMC is not used, could still be used
-* The power expansion header, for battery and backlight, has been
+* The power expansion header, for battery and back-light, has been
 removed
 ** __Cost reduction,__space reduction
 ** Four pins were added to provide access to the battery charger
@@ -706,7 +706,7 @@ See Processor data sheet at https://www.ti.com/lit/gpn/dra829v
 
 |*Power Source* | USB C or DC Jack
 
-|*PCB* | This beagle is not the standard 3.4” x 2.1”
+|*PCB* | This beagle is not the standard 3.4” x 2.1”, It’s grown in size to 4” x 3.1”
 
 |*Indicators* |1-Power, 2-Ethernet, 4-User Controllable LEDs
 
