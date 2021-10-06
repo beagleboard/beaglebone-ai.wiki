@@ -17,16 +17,15 @@ image:media/image1.jpg[media/image1.jpg,title="media/image1.jpg",width=598,heigh
 *Last PDF conversion: August 24, 2021*
 
 ______________________________________________________________________________________________________________________________________________________
-*Maintaining editor: James Anderson * _jim_255@yahoo.com_
+*Maintaining editor:* James Anderson _jim_255@yahoo.com_
 
-____________________________________________________________________________________________________________________________________________________
-*Supply comments and errors via
-https://github.com/beagleboard/beaglebone-ai-64/issues*
+*Supply comments and errors via:*
+https://github.com/beagleboard/beaglebone-ai-64/issues
 
 *All information in this document is subject to change without notice.*
 
 *For an up to date version of this document refer to:*
-Unknown...
+https://github.com/beagleboard/beaglebone-ai-64/System-Reference-Manual
 ______________________________________________________________________________________________________________________________________________________
 
 == *BEAGLEBONE AI-64  DESIGN*
