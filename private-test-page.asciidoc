@@ -283,10 +283,15 @@ changes from this point forward.
 == 3.0 Connecting Up Your BeagleBone AI-64
 
 This section provides instructions on how to hook up your board. This
-beagle requires  USB  C power.
-Recommend https://www.digikey.com/en/products/detail/raspberry-pi/RPI-USB-C-power-supply-White-US/10258760
+beagle requires a 5V 3A minimum power adapter via either USB Type-C power adapter or a barrel jack power adapter.
 
-1.  Tethered to a PC and 
+Recommended adapters:
+
+* https://www.digikey.com/en/products/detail/raspberry-pi/RPI-USB-C-power-supply-White-US/10258760
+
+=== 3.0.1 Methods of operation
+
+1.  Tethered to a PC, or
 2.  As a standalone development platform in a desktop PC configuration with a Display Port Monitor, power supply, keyboard, and mouse 
 
 [[whats-in-the-box]]
@@ -295,8 +300,7 @@ Recommend https://www.digikey.com/en/products/detail/raspberry-pi/RPI-USB-C-powe
 In the box you will find three main items as shown in <<figure-1>>.
 
 * BeagleBone AI-64
-* A USB to USB Type C Cable
-
+* USB Type-A to USB Type-C Cable
 * Instruction card with link to the support WIKI address.
 
 This is sufficient for the tethered scenario and creates an out of box
@@ -322,8 +326,8 @@ discuss the two most common scenarios as described in the Quick Start
 Guide card that comes in the box.
 
 * Tethered to a PC via the USB cable
-** Board is accessed as a storage drive 
-** Or a RNDIS Ethernet connection.
+** Board is accessed as a storage drive and
+** a virtual Ethernet connection.
 * Standalone desktop 
 ** Display
 ** Keyboard and mouse
@@ -333,7 +337,7 @@ Each of these configurations is discussed in general terms in the
 following sections.
 
 For an up-to-date list of confirmed working accessories please go to
-http://elinux.org/BeagleBone_Black_Accessories[_http://elinux.org/BeagleBone_Black_Accessories_]
+https://github.com/beagleboard/beaglebone-ai-64/wiki/Accessories[_https://github.com/beagleboard/beaglebone-ai-64/wiki/Accesories_]
 
 [[tethered-to-a-pc]]
 === 3.3 Tethered To A PC
@@ -341,7 +345,7 @@ http://elinux.org/BeagleBone_Black_Accessories[_http://elinux.org/BeagleBone_Bla
 In this configuration, the board is powered by the PC via the provided
 USB cable--no other cables are required. The board is accessed either as
 a USB storage drive or via the browser on the PC. You need to use either
-Firefox or Chrome on the PC, IEx will not work properly. <<figure-2>>
+Firefox or Chrome on the PC, Internet Explorer will not work properly. <<figure-2>>
 shows this configuration.
 
 [[figure-2,Figure 2]]
@@ -416,15 +420,15 @@ Optionally an Ethernet cable can also be used for network access.
 In order to use the board in this configuration, you will need the
 following accessories:
 
-* (1) 5VDC 3A power supply
-* (1) Display Port monitor  (or a recommended uDP to HDMI or VGA adapter.
+* (1) 5VDC 3A power supply.
+* (1) Display Port monitor (or a recommended uDP to HDMI or VGA adapter.
 * (1) uDP to DP cable.
-* (1) USB wireless keyboard and mouse combo.
-* (1) USB HUB (OPTIONAL). The board has only one USB host port, so you
-may need to use a USB Hub if your keyboard and mouse requires two ports.
+* (1) USB keyboard and mouse.
+* (1) powered USB HUB (OPTIONAL). The board has only two USB Type-A host ports, so you may need to use a powered USB Hub if you wish to add additional USB devices, such as a USB WiFi adapter.
+* (1) M.2 WiFi module (OPTIONAL). For wireless connections, a USB WiFi adapter or a recommended M.2 WiFi module can provide wireless networking.
 
 For an up-to-date list of confirmed working accessories please go to
-(insert web links here)
+https://github.com/beagleboard/beaglebone-ai-64/wiki/Accessories.
 
 [[connecting-up-the-board]]
 ==== 3.4.2 Connecting Up the Board
@@ -434,35 +438,21 @@ For an up-to-date list of confirmed working accessories please go to
 [[figure-7,Figure 7]]
 .Figure 7. Connect microDP Cable to the Monitor
 image:media/image13.jpg[media/image13.jpg,title="media/image13.jpg",width=260,height=95,align="center"]
-2.  If you have an HDMI or VGA monitor connect your adaptor as shown in. <<figure-8>> below
-from two perspectives. 
-
+2. If you have an HDMI or VGA monitor connect your adaptor as shown in. <<figure-8>> below from two perspectives.
 +
 [[figure-8,Figure 8]]
 .Figure 8. microDP to HDMI Adapter
 (insert pictures.)
 image:media/image14.jpg[media/image14.jpg,title="media/image14.jpg",width=243,height=140,align="center"]
-3.  If you have a single wireless keyboard and mouse combination such as
++
+3. If you have USB keyboard and mouse such as
 seen in <<figure-9>> below, you need to plug the receiver in the USB host
 port of the board as shown in <<figure-10>>.
 +
 [[figure-9,Figure 9]]
-.Figure 9. Wireless Keyboard and Mouse Combo
+.Figure 9. USB Keyboard and Mouse
 image:media/image16.jpg[media/image16.jpg,title="media/image16.jpg",width=237,height=108,align="center"]
 +
-[[figure-10,Figure 10]]
-.Figure 10. Connect Keyboard and Mouse Receiver to the Board
-image:media/image17.jpg[media/image17.jpg,title="media/image17.jpg",width=279,height=222,align="center"]
-+
-If you have a wired USB keyboard requiring two USB ports, you will need
-a HUB similar to the ones shown in <<figure-11>>. You may want to have
-more than one port for other devices. Note that the board can only
-supply up to 500mA, so if you plan to load it down, it will need to be
-externally powered.
-+
-[[figure-11,Figure 11]]
-.Figure 11. Keyboard and Mouse Hubs
-image:media/image18.jpg[media/image18.jpg,title="media/image18.jpg",width=509,height=152,align="center"]
 4. Connect the Ethernet Cable
 +
 If you decide you want to connect to your local area network, an
