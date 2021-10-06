@@ -28,7 +28,7 @@ https://github.com/beagleboard/beaglebone-ai-64/issues
 https://github.com/beagleboard/beaglebone-ai-64/System-Reference-Manual
 ______________________________________________________________________________________________________________________________________________________
 
-== *BEAGLEBONE AI-64  DESIGN*
+== *BEAGLEBONE AI-64 DESIGN*
 
 These design materials referred to in this document are **NOT
 SUPPORTED** and *DO NOT* constitute a reference design. Only “community”
@@ -53,7 +53,7 @@ material becomes your responsibility as to whether or not it meets your
 specific needs or your specific applications and may require changes to
 meet your requirements.
 
-== *BEAGLEBON AI-64 ADDITIONAL TERMS*
+== *BEAGLEBONE AI-64 ADDITIONAL TERMS*
 
 BeagleBoard.org Foundation and logo-licensed manufacturers provide the
 enclosed BeagleBone under the following conditions:
@@ -191,7 +191,7 @@ Agreement._
 [.text-left]
 *Mailing Address*:
 
-BeagleBoard.org Foundation
+BeagleBoard.org Foundation +
 4467 Ascot Ct +
 Oakland Twp, MI 48306 U.S.A.
 
@@ -244,9 +244,6 @@ information.
 
 https://github.com/beagleboard/beaglebone-ai-64/wiki
 
-https://elinux.org/Beagleboard:BeagleBone-ai-64 
-?????
-
 [[change-history]]
 == 2.0 Change History
 
@@ -269,14 +266,18 @@ change will always result in a document change.
 [[board-changes]]
 === 2.2 Board Changes
 
+Full issue list at https://github.com/beagleboard/beaglebone-ai-64/issues
+
 [[rev-A0]]
-==== 2.2.1 Rev A0
+==== 2.2.1 Rev B0
 
-* ADD
-* section detailing global team testing efforts and problems resoved or determined unresolvable with present hardware
+We are starting with revision B based on this being an update to the original BeagleBone AI. However, because this board ended up being so different, we've decided to name it BeagleBone AI-64, rather than simply a new revision.
 
-This is the initial prototype release of the board. We will be tracking
+This is the initial engineering prototype release of the board. We will be tracking
 changes from this point forward.
+
+===== 2.2.1.1 Known issues
+* USB SuperSpeed cannot function
 
 [[connecting-up-your-beaglebone-ai-64]]
 == 3.0 Connecting Up Your BeagleBone AI-64
