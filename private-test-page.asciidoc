@@ -421,7 +421,9 @@ In order to use the board in this configuration, you will need the
 following accessories:
 
 * (1) 5VDC 3A power supply.
-* (1) Display Port monitor (or a recommended uDP to HDMI or VGA adapter.
+* (1) Display Port monitor (or a recommended uDP to HDMI adapter.
+ https://www.amazon.com/dp/B089GF8M87
+has been tested and worked beautifully.)
 * (1) uDP to DP cable.
 * (1) USB keyboard and mouse.
 * (1) powered USB HUB (OPTIONAL). The board has only two USB Type-A host ports, so you may need to use a powered USB Hub if you wish to add additional USB devices, such as a USB WiFi adapter.
@@ -438,7 +440,7 @@ https://github.com/beagleboard/beaglebone-ai-64/wiki/Accessories.
 [[figure-7,Figure 7]]
 .Figure 7. Connect microDP Cable to the Monitor
 image:media/image13.jpg[media/image13.jpg,title="media/image13.jpg",width=260,height=95,align="center"]
-2. If you have an HDMI or VGA monitor connect your adaptor as shown in. <<figure-8>> below from two perspectives.
+2. If you have an HDMI or VGA monitor connect your adapter as shown in. <<figure-8>> below from two perspectives.
 +
 [[figure-8,Figure 8]]
 .Figure 8. microDP to HDMI Adapter
