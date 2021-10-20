@@ -13,7 +13,6 @@ image:media/image1.jpg[media/image1.jpg,title="media/image1.jpg",width=598,heigh
 
 *Revision 1*
 
-[.text-center]
 *Last PDF conversion: August 24, 2021*
 
 ______________________________________________________________________________________________________________________________________________________
@@ -188,7 +187,7 @@ similar classification, then you must specifically notify Suppliers of_
 _such intent and enter into a separate Assurance and Indemnity
 Agreement._
 
-[.text-left]
+
 *Mailing Address*:
 
 BeagleBoard.org Foundation +
@@ -437,17 +436,20 @@ https://github.com/beagleboard/beaglebone-ai-64/wiki/Accessories.
 
 1. Connect the monitor
 +
+
 [[figure-7,Figure 7]]
 .Figure 7. Connect microDP Cable to the Monitor
 image:media/image13.jpg[media/image13.jpg,title="media/image13.jpg",width=260,height=95,align="center"]
+
 2. If you have an HDMI or VGA monitor connect your adapter as shown in. <<figure-8>> below from two perspectives.
 +
 [[figure-8,Figure 8]]
 .Figure 8. microDP to HDMI Adapter
 (insert pictures.)
 image:media/image14.jpg[media/image14.jpg,title="media/image14.jpg",width=243,height=140,align="center"]
+
+3. I you have USB keyboard and mouse such as
 +
-3. If you have USB keyboard and mouse such as
 seen in <<figure-9>> below, you need to plug the receiver in the USB host
 port of the board as shown in <<figure-10>>.
 +
@@ -465,12 +467,14 @@ work.
 [[figure-12,Figure 12]]
 .Figure 12. Ethernet Cable Connection
 image:media/image24.jpg[media/image24.jpg,title="media/image24.jpg",width=433,height=264,align="center"]
+
 5. The final step is to plug in the DC power supply to the DC power jack as
 shown in <<figure-13>> below.
 +
 [[figure-13,Figure 13]]
 .Figure 13. External DC Power
 image:media/image25.jpg[media/image25.jpg,title="media/image25.jpg",width=618,height=298,align="center"]
+
 6. The cable needed to connect to your display is a microHDMI to HDMI.
 Connect the microHDMI connector end to the board at this time. The
 connector is on the bottom side of the board as shown in <<figure-14>>
@@ -483,6 +487,7 @@ image:media/image26.jpg[media/image26.jpg,title="media/image26.jpg",width=540,he
 The connector is fairly robust, but we suggest that you not use the
 cable as a leash for your Beagle. Take proper care not to put too much
 stress on the connector or cable.
+
 7. Booting the Board
 +
 As soon as the power is applied to the board, it will start the booting
@@ -504,6 +509,7 @@ once the Linux kernel has booted.
 * *USER2* is an activity indicator. It turns on when the kernel is not
 in the idle loop.
 * *USER3* turns on when the onboard eMMC is being accessed.
+
 8. A Booted System
 .. The board will have a mouse pointer appear on the screen as it
 enters the Linux boot step. You may have to move the physical mouse to
@@ -1069,7 +1075,7 @@ image:media/image31.png[media/image31.png,title="media/image31.png",width=417,he
 This section describes the power section of the design and all the
 functions performed by the *TPS659411 and TPS659413*.
 
-[[TPS659411 and TPS659413-pmic]]
+[[TPS659411-and-TPS659413-pmic]]
 ==== 6.1.1 TPS659411 and TPS659413 PMIC
 
 The main Power Management IC (PMIC) in the system is the *TPS659411 and TPS659413*
@@ -1402,7 +1408,7 @@ that means that the**TPS659411 and TPS659413** started the process and encounter
 issue that caused it to shut down. The connection of the LED is shown in
 <<figure-25>>.
 
-[[TPS659411 and TPS659413-power-up-process]]
+[[TPS659411-and-TPS659413-power-up-process]]
 ==== 6.1.11 TPS659411 and TPS659413 Power Up Process
 
 <<figure-28>> shows the interface between the **TPS659411 and TPS659413** and the
@@ -2238,7 +2244,6 @@ from. Some signals are accessible on the same pins.
 
 [[table-11,Table 11]]
 .Table 11. PRU0 and PRU1 Access
-[cols="2,2,3,7,21,14,14",options="header",stripes=even]
 |=======================================================================
 | |*PIN* |*PROC* |*NAME* | | |
 |P8 |11 |R12 |GPIO1_13 | |*pr1_pru0_pru_r30_15 (Output)* |
