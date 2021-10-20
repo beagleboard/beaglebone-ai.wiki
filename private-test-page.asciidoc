@@ -2317,205 +2317,126 @@ descriptions of all of the pins listed. In some cases there may not be
 enough signals to complete a group of signals that may be required to
 implement a total interface.
 
-The *J721E_IOPAD* Identifier is the pin number on the processor.
+The *J721E_IOPAD* Identifier is the link to the pin number in the processor documentation.
 
-The *gpio_P* column is the pin number on the expansion header.
+The *PIN* column is the pin number on the expansion header.
 
-The *MODE* columns are the mode setting for each pin. These are yet to be documented.
+The *PROC* columns are the pin address??? for each pin. These are yet to be documented.
 
 *NOTE: DO NOT APPLY VOLTAGE TO ANY I/O PIN WHEN POWER IS NOT SUPPLIED TO
 THE BOARD. IT WILL DAMAGE THE PROCESSOR AND VOID THE WARRANTY.*
 
 *NO PINS ARE TO BE DRIVEN UNTIL AFTER THE SYS_RESET LINE GOES HIGH.*
 
-(( Excerpted from k3-j721e-bone-pins.h ))
-
-define bb_device 1
-define board_soc TDA4VM/J721E
-|====================
-| gpio pin| Bank | Address
-| P8_03 | 0 | 20
-| P8_04 | 0 | 48
-| P8_05 | 0 | 33
-| P8_06 | 0 | 34
-| P8_07 | 0 | 15
-| P8_08 | 0 | 14
-| P8_09 | 0 | 17
-| P8_10 | 0 | 16
-| P8_11 | 0 | 60
-| P8_12 | 0 | 59
-| P8_13 | 0 | 89
-| P8_14 | 0 | 75
-| P8_15 | 0 | 61
-| P8_16 | 0 | 62
-| P8_17 | 0 | 3
-| P8_18 | 0 | 4
-| P8_19 | 0 | 88
-| P8_20 | 0 | 76
-| P8_21 | 0 | 30
-| P8_22 | 0 | 5
-| P8_23 | 0 | 31
-| P8_24 | 0 | 6
-| P8_25 | 0 | 35
-| P8_26 | 0 | 51
-| P8_27 | 0 | 71
-| P8_28 | 0 | 72
-| P8_29 | 0 | 73
-| P8_30 | 0 | 74
-| P8_31 | 0 | 32
-| P8_32 | 0 | 26
-| P8_33 | 0 | 25
-| P8_34 | 0 | 7
-| P8_35 | 0 | 24
-| P8_36 | 0 | 8
-| P8_37 | 0 | 106
-| P8_38 | 0 | 105
-| P8_39 | 0 | 69
-| P8_40 | 0 | 70
-| P8_41 | 0 | 67
-| P8_42 | 0 | 68
-| P8_43 | 0 | 65
-| P8_44 | 0 | 66
-| P8_45 | 0 | 79
-| P8_46 | 0 | 80
-| P9_11 | 0 | 1
-| P9_12 | 0 | 45
-| P9_13 | 0 | 2
-| P9_14 | 0 | 93
-| P9_15 | 0 | 47
-| P9_16 | 0 | 94
-| P9_17 | 0 | 28
-| P9_18 | 0 | 40
-| P9_19 | 1 | 1
-| P9_20 | 1 | 2
-| P9_21 | 0 | 39
-| P9_22 | 0 | 38
-| P9_23 | 0 | 10
-| P9_24 | 0 | 13
-| P9_25 | 0 | 127
-| P9_26 | 0 | 12
-| P9_27 | 0 | 46
-| P9_28 | 1 | 11
-| P9_29 | 0 | 53
-| P9_30 | 0 | 44
-| P9_31 | 0 | 52
-| P9_33 | 0 | 50
-| P9_35 | 0 | 55
-| P9_36 | 0 | 56
-| P9_37 | 0 | 57
-| P9_38 | 0 | 58
-| P9_39 | 0 | 54
-| P9_40 | 0 | 81
-| P9_41 | 1 | 0
-| P9_42 | 0 | 123
-|====================
-
-
 |=======
 | *PIN* |*PROC* |*J721E_IOPAD* 
-| P8_03 | 0x054 | AH21  
-| P8_04 | 0x0C4 | AC29 - BOOTMODE2 
-| P8_05 | 0x088 | AH25  
-| P8_06 | 0x08C | AG25  
-| P8_07 | 0x03C | AD24  
-| P8_08 | 0x038 | AG24  
-| P8_09 | 0x044 | AE24  
-| P8_10 | 0x040 | AC24  
-| P8_11 | 0x0F4 | AB24 - BOOTMODE7  
-| P8_12 | 0x0F0 | AH28  
-| P8_13 | 0x168 | V27  
-| P8_14 | 0x130 | AF27  
-| P8_15 | 0x0F8 | AB29  
-| P8_16 | 0x0FC | AB28  
-| P8_17 | 0x00C | AF22  
-| P8_18 | 0x010 | AJ23  
-| P8_19 | 0x164 | V29  
-| P8_20 | 0x134 | AF26  
-| P8_21 | 0x07C | AF21  
-| P8_22 | 0x014 | AH23  
-| P8_23 | 0x080 | AB23  
-| P8_24 | 0x018 | AD20 - BOOTMODE0  
-| P8_25 | 0x090 | AH26  
-| P8_26 | 0x0D0 | AC27  
-| P8_27 | 0x120 | AA28  
-| P8_28 | 0x124 | Y24 
-| P8_29 | 0x128 | AA25  
-| P8_30 | 0x12C | AG26  
-| P8_31A | 0x084 | AJ25  
-| P8_31B | 0x100 | AE29  
-| P8_32A | 0x06C | AG21  
-| P8_32B | 0x104 | AD28  
-| P8_33A | 0x068 | AH24  
-| P8_33B | 0x1C0 | AA2  
-| P8_34 | 0x01C | AD22  
-| P8_35A | 0x064 | AD23  
-| P8_35B | 0x1D4 | Y3  
-| P8_36 | 0x020 | AE20  
-| P8_37A | 0x1AC | Y27  
-| P8_37B | 0x02C | AD21  
-| P8_38A | 0x1A8 | Y29  
-| P8_38B | 0x024 | AJ20  
-| P8_39 | 0x118 | AC26  
-| P8_40 | 0x11C | AA24  
-| P8_41 | 0x110 | AD29  
-| P8_42 | 0x114 | AB27 - BOOTMODE6  
-| P8_43 | 0x108 | AD27  
-| P8_44 | 0x10C | AC25  
-| P8_45 | 0x140 | AG29  
-| P8_46 | 0x144 | Y25 - BOOTMODE3  
-| P9_11 | 0x004 | AC23  
-| P9_12 | 0x0B8 | AE27  
-| P9_13 | 0x008 | AG22  
-| P9_14 | 0x178 | U27  
-| P9_15 | 0x0C0 | AD25  
-| P9_16 | 0x17C | U24  
-| P9_17A | 0x074 | AC21  
-| P9_17B | 0x1D0 | AA3  
-| P9_18A | 0x0A4 | AH22  
-| P9_18B | 0x1E4 | Y2  
-| P9_19A | 0x208 | W5  
-| P9_19B | 0x13C | AF29  
-| P9_20A | 0x20C | W6  
-| P9_20B | 0x138 | AE25  
-| P9_21A | 0x0A0 | AJ22  
-| P9_21B | 0x16C | U28  
-| P9_22A | 0x09C | AC22  
-| P9_22B | 0x170 | U29  
-| P9_23 | 0x02B | AG20  
-| P9_24A | 0x034 | AJ24  
-| P9_24B | 0x1E0 | Y5   
-| P9_25A | 0x200 | AC4  
-| P9_25B | 0x1A4 | W26  
-| P9_26A | 0x030 | AF24  
-| P9_26B | 0x1DC | Y1  
-| P9_27A | 0x0BC | AD26  
-| P9_27B | 0x1F4 | AB1  
-| P9_28A | 0x230 | U2  
-| P9_28B | 0x0B0 | AF28  
-| P9_29A | 0x0D8 | AB25  
-| P9_29B | 0x23C | V5  
-| P9_30A | 0x0B4 | AE28  
-| P9_30B | 0x238 | V6  
-| P9_31A | 0x0D4 | AB26  
-| P9_31B | 0x234 | U3  
-| P9_33A | 0x0CC | AC28  
-| P9_33B | 0x140 |  K24 - J721E_WKUP_IOPAD  
-| P9_35A | 0x0E0 | AH27  
-| P9_35B | 0x148 |  K29 - J721E_WKUP_IOPAD  
-| P9_36A | 0x0E4 | AH29  
-| P9_36B | 0x144 |  K27 - J721E_WKUP_IOPAD  
-| P9_37A | 0x0E8 | AG28  
-| P9_37B | 0x138 |  K28 - J721E_WKUP_IOPAD  
-| P9_38A | 0x0EC | AG27  
-| P9_38B | 0x13C |  L28 - J721E_WKUP_IOPAD  
-| P9_39A | 0x130 |  K25 - J721E_WKUP_IOPAD  
-| P9_39B | 0x0DC | AJ28  
-| P9_40A | 0x148 | AA26  
-| P9_40B | 0x134 |  K26 - J721E_WKUP_IOPAD  
-| P9_41 | 0x204 | AD5  
-| P9_42A | 0x1F0 | AC2  
-| P9_42B | 0x048 | AJ21  
+| P8_03 | 0x054 | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_AH21   
+| P8_04 | 0x0C4 | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_AC29 - BOOTMODE2 
+| P8_05 | 0x088 | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_AH25  
+| P8_06 | 0x08C | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_AG25
+| P8_07 | 0x03C | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_AD24  
+| P8_08 | 0x038 | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_AG24  
+| P8_09 | 0x044 | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_AE24  
+| P8_10 | 0x040 | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_AC24  
+| P8_11 | 0x0F4 | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_AB24 - BOOTMODE7  
+| P8_12 | 0x0F0 | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_AH28  
+| P8_13 | 0x168 | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_V27  
+| P8_14 | 0x130 | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_AF27  
+| P8_15 | 0x0F8 | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_AB29  
+| P8_16 | 0x0FC | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_AB28  
+| P8_17 | 0x00C | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_AF22  
+| P8_18 | 0x010 | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_AJ23  
+| P8_19 | 0x164 | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_V29  
+| P8_20 | 0x134 | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_AF26  
+| P8_21 | 0x07C | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_AF21  
+| P8_22 | 0x014 | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_AH23  
+| P8_23 | 0x080 | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_AB23  
+| P8_24 | 0x018 | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_AD20 - BOOTMODE0  
+| P8_25 | 0x090 | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_AH26  
+| P8_26 | 0x0D0 | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_AC27  
+| P8_27 | 0x120 | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_AA28  
+| P8_28 | 0x124 | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_Y24 
+| P8_29 | 0x128 | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_AA25  
+| P8_30 | 0x12C | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_AG26  
+| P8_31A | 0x084 | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_AJ25  
+| P8_31B | 0x100 | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_AE29  
+| P8_32A | 0x06C | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_AG21  
+| P8_32B | 0x104 | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_AD28  
+| P8_33A | 0x068 | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_AH24  
+| P8_33B | 0x1C0 | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_AA2  
+| P8_34 | 0x01C | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_AD22  
+| P8_35A | 0x064 | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_AD23  
+| P8_35B | 0x1D4 | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_Y3  
+| P8_36 | 0x020 | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_AE20  
+| P8_37A | 0x1AC | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_Y27  
+| P8_37B | 0x02C | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_AD21  
+| P8_38A | 0x1A8 | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_Y29  
+| P8_38B | 0x024 | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_AJ20  
+| P8_39 | 0x118 | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_AC26  
+| P8_40 | 0x11C | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_AA24  
+| P8_41 | 0x110 | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_AD29  
+| P8_42 | 0x114 | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_AB27 - BOOTMODE6  
+| P8_43 | 0x108 | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_AD27  
+| P8_44 | 0x10C | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_AC25  
+| P8_45 | 0x140 | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_AG29  
+| P8_46 | 0x144 | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_Y25 - BOOTMODE3  
+| P9_11 | 0x004 | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_AC23  
+| P9_12 | 0x0B8 | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_AE27  
+| P9_13 | 0x008 | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_AG22  
+| P9_14 | 0x178 | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_U27  
+| P9_15 | 0x0C0 | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_AD25  
+| P9_16 | 0x17C | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_U24  
+| P9_17A | 0x074 | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_AC21  
+| P9_17B | 0x1D0 | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_AA3  
+| P9_18A | 0x0A4 | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_AH22  
+| P9_18B | 0x1E4 | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_Y2  
+| P9_19A | 0x208 | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_W5  
+| P9_19B | 0x13C | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_AF29  
+| P9_20A | 0x20C | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_W6  
+| P9_20B | 0x138 | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_AE25  
+| P9_21A | 0x0A0 | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_AJ22  
+| P9_21B | 0x16C | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_U28  
+| P9_22A | 0x09C | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_AC22  
+| P9_22B | 0x170 | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_U29  
+| P9_23 | 0x02B | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_AG20  
+| P9_24A | 0x034 | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_AJ24  
+| P9_24B | 0x1E0 | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_Y5   
+| P9_25A | 0x200 | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_AC4  
+| P9_25B | 0x1A4 | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_W26  
+| P9_26A | 0x030 | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_AF24  
+| P9_26B | 0x1DC | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_Y1  
+| P9_27A | 0x0BC | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_AD26  
+| P9_27B | 0x1F4 | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_AB1  
+| P9_28A | 0x230 | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_U2  
+| P9_28B | 0x0B0 | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_AF28  
+| P9_29A | 0x0D8 | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_AB25  
+| P9_29B | 0x23C | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_V5  
+| P9_30A | 0x0B4 | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_AE28  
+| P9_30B | 0x238 | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_V6  
+| P9_31A | 0x0D4 | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_AB26  
+| P9_31B | 0x234 | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_U3  
+| P9_33A | 0x0CC | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_AC28  
+| P9_33B | 0x140 |  https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_K24 - J721E_WKUP_IOPAD  
+| P9_35A | 0x0E0 | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_AH27  
+| P9_35B | 0x148 |  https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_K29 - J721E_WKUP_IOPAD  
+| P9_36A | 0x0E4 | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_AH29  
+| P9_36B | 0x144 |  https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_K27 - J721E_WKUP_IOPAD  
+| P9_37A | 0x0E8 | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_AG28  
+| P9_37B | 0x138 |  https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_K28 - J721E_WKUP_IOPAD  
+| P9_38A | 0x0EC | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_AG27  
+| P9_38B | 0x13C |  https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_L28 - J721E_WKUP_IOPAD  
+| P9_39A | 0x130 |  https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_K25 - J721E_WKUP_IOPAD  
+| P9_39B | 0x0DC | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_AJ28  
+| P9_40A | 0x148 | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_AA26  
+| P9_40B | 0x134 |  https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_K26 - J721E_WKUP_IOPAD  
+| P9_41 | 0x204 | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_AD5  
+| P9_42A | 0x1F0 | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_AC2  
+| P9_42B | 0x048 | https://www.ti.com/document-viewer/TDA4VM/datasheet/GUID-FE37CDF3-9DA7-49E5-A711-354FD9A98402.html#BC_ALF_AJ21  
 |=======
+
+
+
+
 
 
 
